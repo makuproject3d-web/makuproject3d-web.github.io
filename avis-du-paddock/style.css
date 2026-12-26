@@ -176,3 +176,4 @@ dl.fic{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}
 .mais{margin-top:12px;padding:10px 14px 12px;background:var(--soft);border-left:5px solid var(--yel)}.mais h4{font-size:17px}
 #hmais .mais{margin-top:28px}#hmais .gens{margin-top:12px}
 #cplus{border:0;cursor:pointer}#cplus[hidden]{display:none}
+.fks{padding:18px 20px 22px}.fks .points{margin:12px 0}.fks .btn{margin-top:12px}
