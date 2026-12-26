@@ -19,9 +19,10 @@ header .in{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:
 h1{font-size:clamp(44px,8.4vw,92px)}header p{font-size:clamp(20px,2.4vw,25px);line-height:1.35;margin-top:20px;max-width:26ch}
 #logo{width:100%;height:auto;display:block}#buse{animation:imp 7s ease-in-out infinite}
 @keyframes imp{0%,100%{transform:translateX(0)}25%{transform:translateX(-250px)}75%{transform:translateX(250px)}}
+.lg{align-items:center}.lg .btn{margin-left:14px;min-height:50px;padding:0 22px;background:var(--jaune);color:var(--nuit)}.lg .btn:hover{background:#fff}
 @media(max-width:760px){header .in{grid-template-columns:1fr;padding-bottom:28px}#logo{max-width:420px;margin:auto;order:-1}.lg{order:-2}}
 </style>
-<header><div class="in"><div class="lg" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+<header><div class="in"><div class="lg" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><a class="btn" id="db2" target="_blank" rel="noopener"></a></div>
 <div><h1>Maku<wbr>Project3D</h1><p id="intro">Des outils gratuits pour le simracing, le rétrogaming et l'impression 3D.</p></div>
 <svg id="logo" viewBox="120 300 840 640" aria-hidden="true"><path d="M160 578C190 490 250 457 330 457H750C830 457 890 490 918 578" fill="none" stroke="#9f97bf" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 24"/>
 <clipPath id="c"><path d="M161 584H919C933 625 939 665 939 706C939 830 900 917 826 917C750 917 728 845 680 784H400C352 845 330 917 254 917C180 917 141 830 141 706C141 665 147 625 161 584Z"/></clipPath>
@@ -52,7 +53,7 @@ const T = { fr: { i: 'Des outils gratuits pour le simracing, le rétrogaming et 
 let l = /^fr/i.test(navigator.language) ? 'fr' : 'en'; try { l = localStorage.getItem('maku-langue') || l } catch {}
 function aff() { const t = T[l], nb = s => E(s).replace(/ (?=[:;?!])/g, '\u00a0'); document.documentElement.lang = l;
   document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
-  $('intro').textContent = t.i; $('h1').textContent = t.s; $('h2').textContent = t.d; $('dt').textContent = t.dt; $('db').textContent = t.db; $('db').href = DON; $('ct').textContent = t.ct.replace(/ \?/, '\u00a0?') + MAIL;
+  $('intro').textContent = t.i; $('h1').textContent = t.s; $('h2').textContent = t.d; $('dt').textContent = t.dt; $('db').textContent = t.db; $('db').href = DON; $('db2').textContent = t.db; $('db2').href = DON; $('ct').textContent = t.ct.replace(/ \?/, '\u00a0?') + MAIL;
   $('liste').innerHTML = PROJETS.map(p => { const x = p[l], on = p.etat === 'ligne', v = p.vote && Date.now() < Date.parse(p.vote.fin);
     return `<section class="pj ${p.style}${p.image ? '' : ' seul'}"><div class="in"><div><h2>${E(p.nom)}</h2><p class="t">${nb(x.t)}</p><p>${nb(x.d)}</p><div class="act">${on ? `<a class="btn" href="${E(p.lien)}">${E(x.b)}</a><a class="co" href="${E(p.code)}">${t.c}</a>` : `<span class="bt">${t.b}</span>`}</div>${v ? `<a class="vote" href="${E(p.vote.lien)}" target="_blank" rel="noopener">${E(p.vote[l])}</a>` : ''}</div>${p.image ? `<img src="${E(p.image)}" alt="">` : ''}</div></section>`; }).join('');
   $('res').innerHTML = LIENS.map(([n, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(n)}</a></li>`).join(''); }

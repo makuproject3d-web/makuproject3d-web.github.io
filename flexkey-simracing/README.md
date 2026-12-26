@@ -12,7 +12,7 @@ Console docks, controller stands and light gun holders live in [FlexKey](https:/
 - **Cable clip**: snap ring for round tubes, or a plug that squeezes into the slot of an aluminium profile
 - **Cable cover**: a hood that hides the plugs behind a wheel base. It stands on the support plate on two TPU-padded feet with long bolt slots, and its skirt hangs past the edge so the cables drop inside it
 - **Power supply holder**: two padded loops for the power brick of a wheel base, flat or on its edge, with an optional end stop
-- **Wheel holder**: a padded hook for the rim. Round wheels hang from it; open-top and formula wheels stand in two hooks
+- **Wheel holder**: a padded hook for the rim. Round wheels hang from it; open-top and formula wheels stand in two hooks. Fits a rig or a wall, with two screws per hook and presets for both
 - **Phone holder**: arm, tilting cradle and sliding upper jaw, for phones 62 to 92 mm tall lying on their side
 - **VR headset holder**: Quest 2 and 3, PS VR and PS VR2, with their controllers
 - **Pull coupons**: a lab test for the joints
@@ -63,7 +63,7 @@ The 3MF holds one object with one part per toolhead. Toolhead numbers are writte
 Snapmaker Orca can already generate interlocking beams where two filaments touch. That is a slicing option applied to any contact surface. FlexKey puts the lock in the model: you choose where each key sits, how deep it goes and how much it flares, and you can see it before slicing. Which one holds better is an open question. The FLAT coupon, sliced once with beams off and once with beams on, is the control.
 
 ## Checks
-`npm test` checks that every interface text exists in all four languages, then builds 3086 parameter sets and verifies: closed solids, less than 0.05 mm³ shared between any two materials, a rigid body in one piece, flat on the bed, and within 270 x 270 x 270 mm or a visible warning. Nothing is load tested.
+`npm test` checks that every interface text exists in all four languages, then builds more than 3,000 parameter sets and verifies: closed solids, less than 0.05 mm³ shared between any two materials, a rigid body in one piece, flat on the bed, and within 270 x 270 x 270 mm or a visible warning. Nothing is load tested.
 
 ## Settings
 `config.js` holds the addresses for messages, donations and the project list. Texts live in `i18n.js`.

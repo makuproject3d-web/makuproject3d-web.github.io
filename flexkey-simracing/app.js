@@ -16,6 +16,7 @@ let E, id = 'cover', P = {}, result = null, meshes = [], dirtyCam = true; const 
 try { Object.assign(saved, JSON.parse(localStorage.getItem(TAG + 'flexkey2') || '{}')); } catch {}
 for (const k in DESIGNS) P[k] = { ...defaults(k), ...(saved[k] || {}) };
 if (DESIGNS[saved.id]) id = saved.id;
+let picked = {}; try { picked = JSON.parse(localStorage.getItem(TAG + 'flexkey-pick') || '{}') || {}; } catch {} // last preset chosen in each tab: several share the same sizes
 let mine = {}; try { mine = JSON.parse(localStorage.getItem(TAG + 'flexkey-mine') || '{}') || {}; } catch {}
 let storedLang; try { storedLang = localStorage.getItem('flexkey-lang'); } catch {}
 const urlLang = new URLSearchParams(location.search).get('lang');
@@ -123,9 +124,9 @@ function panel() {
   const own = mine[id] || {}, group = (name, list) => { const g = document.createElement('optgroup'); g.label = name; g.append(...list); return g; };
   $('preset').replaceChildren(new Option(t('Custom'), ''), ...Object.keys(d.presets).map(n => new Option(t(n), n)), ...(Object.keys(own).length ? [group(t('My models'), Object.keys(own).map(n => new Option(n, 'my:' + n)))] : []));
   const fits = ([, o]) => Object.entries(o).every(([k, v]) => k === 'logo' ? JSON.stringify(P[id][k]) === JSON.stringify(v) : P[id][k] === v);
-  const m = Object.entries(own).find(fits), b = Object.entries(d.presets).find(fits); $('preset').value = m ? 'my:' + m[0] : b ? b[0] : ''; $('del').hidden = !m; const see = ['stand', 'cradle', 'vr'].includes(id) && b && LINKS[b[0]]; $('see').hidden = !see; if (see) $('see').href = see;
+  const first = (list, pre) => { const l = Object.entries(list).filter(fits); return l.find(q => pre + q[0] === picked[id]) || l[0]; }, was = first(d.presets, ''), m = was && was[0] === picked[id] ? undefined : first(own, 'my:'), b = was; $('preset').value = m ? 'my:' + m[0] : b ? b[0] : ''; $('del').hidden = !m; const see = ['stand', 'cradle', 'vr'].includes(id) && b && LINKS[b[0]]; $('see').hidden = !see; if (see) $('see').href = see;
   const keepOn = { ports: ['plate', 'mount', 'cable', 'lid'], stand: ['plate', 'mount', 'count', 'clear', 'reach', 'cord', 'named', 'spool', 'plugw', 'plugt', 'clips', 'pcols', 'prows', 'slack'], wall: ['plate', 'demo', 'clips'], vr: ['plate', 'mount', 'named', 'spool', 'cord', 'plugw', 'plugt', 'clips', 'pcols', 'prows', 'slack'], show: ['plate', 'mount', 'count', 'base', 'style', 'height', 'clear', 'space', 'reach', 'cord', 'named'], cover: ['plate', 'exit', 'vents', 'bolt2'], psu: ['plate', 'frame', 'tube', 'slotw', 'lipt', 'bolt', 'bolts', 'side', 'length', 'stop'], rim: ['plate', 'frame', 'tube', 'slotw', 'lipt', 'bolt'], phone: ['plate', 'frame', 'tube', 'slotw', 'lipt', 'bolt', 'bolts', 'reach', 'rise', 'ph', 'tilt'], cradle: ['plate', 'mount', 'named', 'pos', 'spool', 'cord', 'plugw', 'plugt', 'clips', 'pcols', 'prows', 'slack'] }[id] || [];
-  $('preset').onchange = e => { const v = e.target.value, my = v.startsWith('my:'), o = my ? own[v.slice(3)] : d.presets[v]; if (!o) return; P[id] = { ...defaults(id), ...Object.fromEntries([...keepOn, 'fit', 'test'].map(k => [k, P[id][k]])), ...o, ...(my ? {} : { con: consoleOf(v) }) }; dirtyCam = true; panel(); build(); };
+  $('preset').onchange = e => { const v = e.target.value, my = v.startsWith('my:'), o = my ? own[v.slice(3)] : d.presets[v]; if (!o) return; picked[id] = v; try { localStorage.setItem(TAG + 'flexkey-pick', JSON.stringify(picked)); } catch {} P[id] = { ...defaults(id), ...Object.fromEntries([...keepOn, 'fit', 'test'].map(k => [k, P[id][k]])), ...o, ...(my ? {} : { con: consoleOf(v) }) }; dirtyCam = true; panel(); build(); };
   $('del').onclick = () => { delete own[$('preset').value.slice(3)]; keepMine(); panel(); };
   $('palette').replaceChildren(new Option(t('FlexKey (materials easy to see)'), 'flexkey'), new Option(t('Custom'), 'custom'));
   $('side').replaceChildren(new Option(t('Underside'), 'under'), new Option(t('Top'), 'top')); paint();
@@ -167,7 +168,7 @@ $('used').onchange = () => { if (result) { stance(); frame(); touched = false; d
 const plates = () => result.plates.map(plate => { const r = E[id]({ ...P[id], plate }); return { name: 'flexkey-' + (P[id].label || id).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + plate.toLowerCase().replace(/[^a-z0-9]+/g, '-'), parts: r.parts }; });
 $('dl3').onclick = () => result && result.assembled ? save(fname() + '-plates.zip', zipSync(Object.fromEntries(plates().map(q => [q.name + '.3mf', write3mf(q.name, q.parts)]))), 'application/zip') : result && save(fname() + '.3mf', write3mf(fname(), result.parts), 'model/3mf');
 $('dls').onclick = () => result && result.assembled ? save(fname() + '-stl.zip', zipSync(Object.fromEntries(plates().flatMap(q => q.parts.map(p => [`${q.name}/T${p.slot}-${p.name.toLowerCase()}.stl`, writeStl(p.solid)])))), 'application/zip') : result && save(fname() + '-stl.zip', zipSync(Object.fromEntries(result.parts.map(p => [`T${p.slot}-${p.name.toLowerCase()}.stl`, writeStl(p.solid)]))), 'application/zip');
-for (const [el, u] of [['give', DONATE], ['home', HOME]]) { $(el).hidden = !u; if (u) $(el).href = u; }
+for (const [el, u] of [['give', DONATE], ['home', HOME], ['give2', DONATE], ['home2', HOME]]) { $(el).hidden = !u; if (u) $(el).href = u; }
 $('next').hidden = !CURRENT; if (CURRENT) $('now').href = CURRENT;
 speak(); panel();
 try { const bin = Uint8Array.from(atob(wasm), c => c.charCodeAt(0)); const M = await Module({ wasmBinary: bin }); M.setup(); E = engine(M); build(); }
