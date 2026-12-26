@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>MakuProject3D</title>
+<meta name="description" content="Outils gratuits pour le simracing, le rétrogaming et l'impression 3D.">
+<meta name="claude:search" content="Page d'accueil des projets MakuProject3D : des outils gratuits pour le simracing, le rétrogaming et l'impression 3D. Elle présente chaque projet en grand bandeau coloré avec un bouton pour l'ouvrir, puis les réseaux et un lien de don. Logo de manette imprimée en 3D, violet sombre, lilas, jaune et orange, en français et en anglais.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Couleurs du logo, les mêmes en clair et en sombre */
+:root{color-scheme:light;--nuit:#1b172e;--lilas:#cbc3e8;--jaune:#f7c71b;--orange:#ff6a3a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--nuit);color:#f3f0fd;font:18px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding:0 18px}h1,h2{margin:0;line-height:.98;letter-spacing:-.03em;text-wrap:balance}p{margin:0;max-width:52ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .in{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:center;padding-block:18px 44px}.lg{grid-column:1/-1;display:flex;justify-content:flex-end;gap:4px}
+.lg button{min-width:48px;min-height:44px;font:inherit;font-weight:700;background:none;border:0;border-radius:6px;color:#b9b2d6;cursor:pointer}.lg button[aria-pressed=true]{background:#373052;color:#fff}
+h1{font-size:clamp(44px,8.4vw,92px)}header p{font-size:clamp(20px,2.4vw,25px);line-height:1.35;margin-top:20px;max-width:26ch}
+#logo{width:100%;height:auto;display:block}#buse{animation:imp 7s ease-in-out infinite}
+@keyframes imp{0%,100%{transform:translateX(0)}25%{transform:translateX(-250px)}75%{transform:translateX(250px)}}
+@media(max-width:760px){header .in{grid-template-columns:1fr;padding-bottom:28px}#logo{max-width:420px;margin:auto;order:-1}.lg{order:-2}}
+</style>
+<header><div class="in"><div class="lg" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+<div><h1>Maku<wbr>Project3D</h1><p id="intro">Des outils gratuits pour le simracing, le rétrogaming et l'impression 3D.</p></div>
+<svg id="logo" viewBox="120 300 840 640" aria-hidden="true"><path d="M160 578C190 490 250 457 330 457H750C830 457 890 490 918 578" fill="none" stroke="#9f97bf" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 24"/>
+<clipPath id="c"><path d="M161 584H919C933 625 939 665 939 706C939 830 900 917 826 917C750 917 728 845 680 784H400C352 845 330 917 254 917C180 917 141 830 141 706C141 665 147 625 161 584Z"/></clipPath>
+<g clip-path="url(#c)"><path d="M120 580H960V920H120Z" fill="#cbc3e8"/><path d="M120 584H960V605H120Z" fill="#ff6a3a"/><path d="M120 651H960M120 692H960M120 734H960M120 775H960M120 816H960M120 857H960M120 899H960" stroke="#766e8c" stroke-width="9"/></g>
+<path d="M314 638H362V683H407V731H362V776H314V731H269V683H314Z" fill="#1b172e"/><circle cx="706" cy="731" r="33" fill="#ff6a3a" stroke="#1b172e" stroke-width="10"/><circle cx="788" cy="671" r="33" fill="#f7c71b" stroke="#1b172e" stroke-width="10"/>
+<g id="buse"><path d="M458 322H622V452L567 529H513L458 452Z" fill="#f7c71b"/><path d="M458 375H622V394H458Z" fill="#a8871d"/><path d="M513 529H567L552 575H528Z" fill="#ff6a3a"/></g></svg>
+</div></header>
+<style>
+.pj{color:var(--nuit)}.lilas{background:rgb(185,178,222)}.jaune{background:var(--jaune)}.orange{background:var(--orange)}
+.pj .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 48px;align-items:center;padding-block:52px}.pj.seul .in{grid-template-columns:1fr}
+.pj h2{font-size:clamp(40px,6vw,68px)}.pj .t{font-size:24px;font-weight:700;line-height:1.2;margin:12px 0 12px;max-width:24ch}.seul .t{max-width:none}.pj img{width:100%;height:auto;display:block}
+.act{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:24px}.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:8px;background:var(--nuit);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.btn:hover{background:#3a3163}
+.act .co{display:inline-flex;align-items:center;min-height:44px}.bt{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border:3px solid var(--nuit);border-radius:8px;font-weight:700;font-size:19px}
+.vote{display:block;margin-top:22px;padding:14px 18px;background:#fff;border-radius:8px;font-weight:700;max-width:52ch}
+@media(max-width:760px){.pj .in{grid-template-columns:1fr;padding-block:38px}}
+</style>
+<main id="liste"></main>
+<style>
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px 56px;padding-block:52px 60px}footer h2{font-size:38px;margin-bottom:16px}
+.res{list-style:none;margin:0;padding:0}.res a{display:flex;align-items:center;min-height:54px;border-top:2px solid #3b3458;font-weight:700;font-size:21px;text-decoration:none}.res a:hover{color:var(--jaune)}
+footer .btn{background:var(--jaune);color:var(--nuit);margin-top:20px}footer .btn:hover{background:#fff}.min{color:#b9b2d6;font-size:16px;margin-top:28px}
+</style>
+<footer><div class="in"><section><h2 id="h1"></h2><ul class="res" id="res"></ul></section><section><h2 id="h2"></h2><p id="dt"></p><a class="btn" id="db" target="_blank" rel="noopener"></a><p class="min" id="ct"></p></section></div></footer>
+<script src="projets.js"></script><script>{
+const $ = i => document.getElementById(i), E = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const T = { fr: { i: 'Des outils gratuits pour le simracing, le rétrogaming et l\'impression 3D.', b: 'Bientôt en ligne', c: 'Voir le code', s: 'Suivre les projets', d: 'Soutenir', dt: 'Tout est gratuit et le restera. Si un outil vous a rendu service, un petit café aide à faire le suivant.', db: 'Faire un don', ct: 'Une idée, une question ? Écrivez à ' },
+  en: { i: 'Free tools for sim racing, retro gaming and 3D printing.', b: 'Coming soon', c: 'See the code', s: 'Follow the projects', d: 'Support', dt: 'Everything is free and will stay free. If a tool helped you, a coffee helps make the next one.', db: 'Make a donation', ct: 'An idea, a question? Write to ' } };
+let l = /^fr/i.test(navigator.language) ? 'fr' : 'en'; try { l = localStorage.getItem('maku-langue') || l } catch {}
+function aff() { const t = T[l], nb = s => E(s).replace(/ (?=[:;?!])/g, '\u00a0'); document.documentElement.lang = l;
+  document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  $('intro').textContent = t.i; $('h1').textContent = t.s; $('h2').textContent = t.d; $('dt').textContent = t.dt; $('db').textContent = t.db; $('db').href = DON; $('ct').textContent = t.ct.replace(/ \?/, '\u00a0?') + MAIL;
+  $('liste').innerHTML = PROJETS.map(p => { const x = p[l], on = p.etat === 'ligne', v = p.vote && Date.now() < Date.parse(p.vote.fin);
+    return `<section class="pj ${p.style}${p.image ? '' : ' seul'}"><div class="in"><div><h2>${E(p.nom)}</h2><p class="t">${nb(x.t)}</p><p>${nb(x.d)}</p><div class="act">${on ? `<a class="btn" href="${E(p.lien)}">${E(x.b)}</a><a class="co" href="${E(p.code)}">${t.c}</a>` : `<span class="bt">${t.b}</span>`}</div>${v ? `<a class="vote" href="${E(p.vote.lien)}" target="_blank" rel="noopener">${E(p.vote[l])}</a>` : ''}</div>${p.image ? `<img src="${E(p.image)}" alt="">` : ''}</div></section>`; }).join('');
+  $('res').innerHTML = LIENS.map(([n, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(n)}</a></li>`).join(''); }
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { l = b.dataset.l; try { localStorage.setItem('maku-langue', l) } catch {} aff(); });
+aff();
+}</script></body></html>
