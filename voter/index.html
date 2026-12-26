@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Voter pour FlexKey</title>
+<meta name="description" content="Comment voter pour FlexKey, étape par étape, avec des captures d'écran. Jusqu'au 3 janvier.">
+<meta property="og:title" content="Voter pour FlexKey, étape par étape"><meta property="og:description" content="Choisissez 3 projets, dont FlexKey. Jusqu'au 3 janvier."><meta property="og:image" content="https://makuproject3d-web.github.io/flexkey.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--nuit:#1b172e;--lilas:#cbc3e8;--jaune:#f7c71b;--orange:#ff6a3a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--nuit);color:#f3f0fd;font:500 19px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1000px;margin:auto;padding:0 18px}h1,h2{margin:0;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}p{margin:0;max-width:46ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.haut{display:flex;justify-content:space-between;align-items:center;padding-block:10px}.haut a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.haut button{min-width:48px;min-height:44px;font:inherit;font-weight:700;background:none;border:0;border-radius:6px;color:#b9b2d6;cursor:pointer}.haut button[aria-pressed=true]{background:#373052;color:#fff}
+header.in{padding-block:26px 44px}h1{font-size:clamp(46px,9vw,88px)}header p{font-size:22px;line-height:1.4;margin-top:18px}
+.regle{background:var(--jaune);color:var(--nuit);padding-block:34px}.regle h2{font-size:clamp(36px,6.4vw,60px)}.regle p{margin-top:12px;font-size:21px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 28px;border-radius:8px;background:var(--orange);color:var(--nuit);font-weight:700;font-size:20px;line-height:1.2;text-decoration:none;margin-top:26px}.btn:hover{background:#fff}
+ol{list-style:none;margin:0;padding:0}li{padding-block:46px;border-bottom:1px solid #3b3458}li .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px 56px;align-items:center}li h2{font-size:clamp(32px,4.6vw,46px)}li b.n{display:block;color:var(--orange);font-size:22px;margin-bottom:8px}li p{margin-top:14px}
+li img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}li.seul .in{grid-template-columns:1fr}.note{color:var(--jaune)}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0}.choix span{border:2px solid var(--lilas);border-radius:8px;padding:10px 18px;font-weight:700}
+.fin{background:rgb(185,178,222);color:var(--nuit);padding-block:46px 54px}.fin h2{font-size:clamp(36px,6vw,58px)}.fin p{margin-top:14px}.fin .btn{background:var(--nuit);color:#fff}.fin .btn:hover{background:#3a3163}.fin small{display:block;margin-top:26px;font-size:16px;max-width:60ch}
+[hidden]{display:none!important}@media(max-width:760px){li .in{grid-template-columns:1fr}li{padding-block:36px}.btn{width:100%}}
+</style></head><body>
+<div class="in haut"><a href="../">MakuProject3D</a><div role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div></div>
+<main id="m"></main>
+<script>{
+const V='https://app.easypromosapp.com/gallery/3056330/428320/810631068',FIN=Date.parse('2027-01-03T23:59:00Z'),J=Math.ceil((FIN-Date.now())/864e5);
+const T={fr:{h:'Voter pour FlexKey',i:'FlexKey est un outil gratuit pour créer des supports de consoles à imprimer en 3D. Il est en concours pour gagner une imprimante. Votre vote prend environ deux minutes.',
+ r:'Choisissez 3 projets, dont FlexKey',rp:'FlexKey et deux autres de votre choix. Avec un seul projet, le vote ne part pas.',b:'Ouvrir la page de vote',j:n=>n>1?`Encore ${n} jours pour voter, jusqu'au 3 janvier.`:'Dernier jour pour voter.',e:'Étape ',
+ s:[['Touchez « Vote » sous FlexKey','Le lien ouvre directement la fiche de FlexKey. La page est en anglais, mais il n\'y a que des boutons à toucher.','Le bouton affiche alors « Voted ». Ce n\'est pas fini : il manque encore deux projets.','etape-1.webp','La fiche de FlexKey, avec le bouton « Vote » entouré'],
+ ['Choisissez 2 autres projets','Fermez la fiche avec la croix. Parcourez la liste et touchez « Vote » sous deux projets qui vous plaisent.','En bas, le compteur doit passer de 1/3 à 3/3.','etape-2.webp','La liste des projets, avec un bouton « Vote » et le compteur « 1/3 » entourés'],
+ ['Vérifiez vos 3 choix, puis « Continue »','La fenêtre « Your votes » s\'ouvre toute seule. FlexKey doit être dans la liste.','','etape-3.webp','La fenêtre « Your votes » avec FlexKey et deux autres choix, bouton « Continue » entouré'],
+ ['Confirmez que c\'est bien vous','La page vous demande de vous identifier, au choix :','Avec l\'e-mail, vous recevez un code à recopier. Pensez à regarder dans les indésirables. Allez jusqu\'au message de confirmation : c\'est lui qui valide le vote.']],
+ c:['Google','Facebook','Code par e-mail'],f:'Merci !',fp:'Un seul vote par personne, jusqu\'au 3 janvier. Votez seulement si le projet vous plaît.',o:'Découvrir FlexKey',t:'Le vote est terminé',tp:'Merci à toutes les personnes qui ont voté pour FlexKey.',
+ n:'Page créée par MakuProject3D, sans lien officiel avec Snapmaker, qui organise le concours. Captures du 27 décembre 2026 : les autres projets sont floutés ou masqués pour ne pas influencer votre choix.'},
+en:{h:'Vote for FlexKey',i:'FlexKey is a free tool for making 3D printable console stands. It is in a contest to win a printer. Voting takes about two minutes.',
+ r:'Pick 3 projects, including FlexKey',rp:'FlexKey and two others you like. With only one project, your vote is not sent.',b:'Open the voting page',j:n=>n>1?`${n} days left to vote, until January 3.`:'Last day to vote.',e:'Step ',
+ s:[['Tap “Vote” under FlexKey','The link opens the FlexKey entry directly.','The button then says “Voted”. You are not done yet: two more projects are needed.','etape-1.webp','The FlexKey entry with its Vote button circled'],
+ ['Pick 2 other projects','Close the entry with the cross. Browse the list and tap “Vote” under two projects you like.','At the bottom, the counter must go from 1/3 to 3/3.','etape-2.webp','The project list with a Vote button and the 1/3 counter circled'],
+ ['Check your 3 picks, then “Continue”','The “Your votes” window opens by itself. FlexKey must be in the list.','','etape-3-en.webp','The Your votes window with FlexKey and two other picks, Continue button circled'],
+ ['Confirm it is you','The page asks you to identify yourself with one of these:','With e-mail, you receive a code to type in. Check your spam folder. Go on until you see the confirmation message: that is what makes your vote count.']],
+ c:['Google','Facebook','Code by e-mail'],f:'Thank you!',fp:'One vote per person, until January 3. Please vote only if you like the project.',o:'Discover FlexKey',t:'Voting is over',tp:'Thank you to everyone who voted for FlexKey.',
+ n:'Page made by MakuProject3D, with no official link to Snapmaker, who runs the contest. Screenshots from December 27, 2026: other projects are blurred or covered so as not to influence your choice.'}};
+const E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';').replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0');
+const q=new URLSearchParams(location.search).get('lang');let l=q==='en'||q==='fr'?q:/^fr/i.test(navigator.language)?'fr':'en';
+function A(){const t=T[l],B=`<a class="btn" href="${V}" target="_blank" rel="noopener">${E(t.b)}</a>`;document.documentElement.lang=l;document.title=t.h;document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+const fin=`<section class="fin"><div class="in"><h2>${E(t.f)}</h2><p>${E(t.fp)}</p>${B}<p><a href="../flexkey/">${E(t.o)}</a></p><small>${E(t.n)}</small></div></section>`;
+document.getElementById('m').innerHTML=J<1?`<header class="in"><h1>${E(t.t)}</h1><p>${E(t.tp)}</p><a class="btn" href="../flexkey/">${E(t.o)}</a></header>`:
+`<header class="in"><h1>${E(t.h)}</h1><p>${E(t.i)}</p></header><section class="regle"><div class="in"><h2>${E(t.r)}</h2><p>${E(t.rp)}</p><p><strong>${E(t.j(J))}</strong></p></div></section>
+<ol>${t.s.map(([h,p,n,i,a],k)=>`<li${i?'':' class="seul"'}><div class="in"><div><b class="n">${t.e}${k+1}</b><h2>${E(h)}</h2><p>${E(p)}</p>${i?'':`<div class="choix">${t.c.map(x=>`<span>${E(x)}</span>`).join('')}</div>`}${n?`<p class="note">${E(n)}</p>`:''}${k?'':B}</div>${i?`<img src="${i}" alt="${E(a)}">`:''}</div></li>`).join('')}</ol>${fin}`}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{l=b.dataset.l;A()}));A();
+}</script></body></html>
