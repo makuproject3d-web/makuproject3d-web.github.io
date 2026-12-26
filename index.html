@@ -14,15 +14,16 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header .in{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:center;padding-block:18px 44px}.lg{grid-column:1/-1;display:flex;justify-content:flex-end;gap:4px}
+header .in{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:center;padding-block:18px 44px}.lg{display:flex;justify-content:flex-end;gap:4px;padding:6px 0}.barre{position:sticky;top:0;z-index:9;background:var(--nuit);border-bottom:1px solid #373052}html{scroll-padding-top:70px}
 .lg button{min-width:48px;min-height:44px;font:inherit;font-weight:700;background:none;border:0;border-radius:6px;color:#b9b2d6;cursor:pointer}.lg button[aria-pressed=true]{background:#373052;color:#fff}
 h1{font-size:clamp(44px,8.4vw,92px)}header p{font-size:clamp(20px,2.4vw,25px);line-height:1.35;margin-top:20px;max-width:26ch}
 #logo{width:100%;height:auto;display:block}#buse{animation:imp 7s ease-in-out infinite}
 @keyframes imp{0%,100%{transform:translateX(0)}25%{transform:translateX(-250px)}75%{transform:translateX(250px)}}
-.lg{align-items:center}.lg .btn{margin-left:14px;min-height:50px;padding:0 22px;background:var(--jaune);color:var(--nuit)}.lg .btn:hover{background:#fff}
-@media(max-width:760px){header .in{grid-template-columns:1fr;padding-bottom:28px}#logo{max-width:420px;margin:auto;order:-1}.lg{order:-2}}
+.lg{align-items:center}.lg .btn{margin-left:14px;min-height:44px;padding:0 20px;background:var(--jaune);color:var(--nuit)}.lg .btn:hover{background:#fff}
+@media(max-width:760px){header .in{grid-template-columns:1fr;padding-bottom:28px}#logo{max-width:420px;margin:auto;order:-1}}
 </style>
-<header><div class="in"><div class="lg" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><a class="btn" id="db2" target="_blank" rel="noopener"></a></div>
+<div class="barre"><div class="in"><div class="lg" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><a class="btn" id="db2" target="_blank" rel="noopener"></a></div></div></div>
+<header><div class="in">
 <div><h1>Maku<wbr>Project3D</h1><p id="intro">Des outils gratuits pour le simracing, le rétrogaming et l'impression 3D.</p></div>
 <svg id="logo" viewBox="120 300 840 640" aria-hidden="true"><path d="M160 578C190 490 250 457 330 457H750C830 457 890 490 918 578" fill="none" stroke="#9f97bf" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 24"/>
 <clipPath id="c"><path d="M161 584H919C933 625 939 665 939 706C939 830 900 917 826 917C750 917 728 845 680 784H400C352 845 330 917 254 917C180 917 141 830 141 706C141 665 147 625 161 584Z"/></clipPath>
