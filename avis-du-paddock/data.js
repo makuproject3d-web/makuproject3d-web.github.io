@@ -855,7 +855,7 @@ const CHASSIS = [
   ['Trak Racer TR40S', '≈ 300 €', 'Le plus petit budget en aluminium.', 'Profilé fin, un seul carton de 25 kg. Siège en plus. Garantie 5 ans.', [['Sim-racing.fr, le comparatif', 'https://sim-racing.fr/sim-lab-vs-trak-racer/']]],
   ['Sim-Lab GT1 Evo', '≈ 380 €', 'Le premier cockpit qui évolue avec vous.', 'Siège en plus. Accepte presque toutes les bases. Complet, il dépasse 1 350 €.', [['VR Actu, test après achat', 'https://vractu.com/sim-lab-gt1-evo-un-excellent-cockpit-a-petit-prix-test/'], ['HomeRacing, les cockpits', 'https://homeracing.fr/tests/cockpits/']]],
   ['Oplite GTR S8 Infinity', '≈ 470 à 625 €', 'Tout compris, siège baquet inclus, prêt à rouler.', 'Tubes d\'acier de 48 mm. Lourd, ne se plie pas. Moins modulable que l\'aluminium.', [['Simracing Generation, le test', 'https://simracing-generation.fr/oplite-gtr-test-avis/'], ['LDLC, avis d\'acheteurs', 'https://www.ldlc.com/avis/PB00579799.html']]],
-  ['Trak Racer TR8 Pro', '≈ 510 à 600 €', 'Un tube rigide, plus joli qu\'un profilé.', 'Siège en plus. Des propriétaires ne signalent aucun jeu à 21 Nm.', [['F1RadioReplay, la gamme comparée (en anglais)', 'https://f1radioreplay.com/blog/trak-racer-cockpit-review/']]],
+  ['Trak Racer TR8 Pro', '≈ 510 à 600 €', 'Un tube rigide, plus joli qu\'un profilé.', 'Siège en plus. Traxion n\'a senti aucun jeu avec une Moza R9, même en freinant fort.', [['Traxion, le test (2022, en anglais)', 'https://traxion.gg/trak-racer-tr8-pro-review-a-solid-option/'], ['SimRacingCockpit, les cockpits comparés (en anglais)', 'https://simracingcockpit.gg/best-sim-rigs-on-the-market/']]],
   ['Trak Racer TR160 V5', '≈ 600 à 650 €', 'Le plus de contenu pour le prix.', 'Glissière et support de levier inclus, siège en plus. Garantie 5 ans.', [['Sim-racing.fr, le comparatif', 'https://sim-racing.fr/sim-lab-vs-trak-racer/']]],
   ['Sim-Lab P1X Pro', '≈ 780 à 870 €', 'Grosse base montée en façade, longues sessions.', 'Siège en plus. Rigidité sans défaut selon HomeRacing, peinture moyenne selon Sim-racing.fr.', [['Sim-racing.fr, le test', 'https://sim-racing.fr/simlab-p1x-pro/'], ['HomeRacing, les cockpits', 'https://homeracing.fr/tests/cockpits/']]],
   ['RSeat RS1', '≈ 600 €, ou 1 000 € avec siège', 'Un tube évolutif, sans profilé.', 'Tous les supports sont en option.', [['SuperChicane, quel RSeat choisir', 'https://superchicane.fr/rseat-cockpit-meilleur/']]],
@@ -932,7 +932,7 @@ const DIY = [
   ['Les témoins de voiture à côté', 'Moyen', 'Deux barres de 15 LED autour de l\'écran, dans l\'esprit des GRID Brows.', 'Un Arduino Nano et 30 LED. Gère aussi les drapeaux et la voie des stands.', [['Spotter Lights, Printables (en anglais)', 'https://www.printables.com/model/1112804-diy-simracing-spotter-lights-simhub-project-with-3']]],
   ['Un vrai tableau de bord', 'Avancé', 'Un écran de 5 pouces dans un boîtier imprimé, avec ou sans LED.', 'Un écran VoCore 5 pouces, la pièce la plus chère. Vérifiez la version du connecteur avant d\'imprimer.', [['Boîtier simple pour Moza R5, Printables (en anglais)', 'https://www.printables.com/model/975558-sim-racing-ddu-for-simhub-with-5-vocore-screen'], ['Boîtier pour base Fanatec, MakerWorld (en anglais)', 'https://makerworld.com/en/models/728581-vocore-5inch-dashboard'], ['B5-DDU, complet avec LED, MakerWorld (en anglais)', 'https://makerworld.com/en/models/492182-b5-ddu-simracing-magnetic-dashboard']]],
   ['Une vieille tablette recyclée', 'Moyen', 'Une tablette Fire 7 dans un boîtier de course, avec des LED de régime.', 'La tablette, un Arduino Nano et des rubans de LED. Sans les LED, aucune soudure.', [['GT3 DDU Fire, MakerWorld (en anglais)', 'https://makerworld.com/en/models/495577-gt3-ddu-fire-sim-racing-dashboard']]],
-  ['Un boîtier de boutons', 'Moyen à avancé', 'Jusqu\'à 32 commandes sous la main : phares, stands, freinage.', 'Une carte Pro Micro, des boutons et de la patience pour les fils. Prenez deux cartes, elles sont fragiles.', [['Button box, Printables (en anglais)', 'https://www.printables.com/model/821920-button-box-sim-racing'], ['Le montage pas à pas, Instructables (en anglais)', 'https://www.instructables.com/Sim-Racing-Button-Box/']]],
+  ['Un boîtier de boutons', 'Moyen à avancé', 'Jusqu\'à 32 commandes sous la main : phares, stands, freinage.', 'Une carte Pro Micro, des boutons et de la patience pour les fils. Prenez deux cartes, elles sont fragiles.', [['Button box, Printables (en anglais)', 'https://www.printables.com/model/821920-button-box-sim-racing'], ['Le montage pas à pas, Instructables (en anglais)', 'https://www.instructables.com/Sim-Racing-Button-Box/'], ['Le montage en 8 étapes, Sim Racing Hub (en anglais)', 'https://www.simracinghub.nl/en/?p=985']]],
   ['Un frein à main à capteur de pression', 'Avancé', 'Un vrai frein qui dose, pour le rallye et le drift.', 'Un capteur de 10 kg, un amplificateur HX711, une carte Arduino.', [['Frein à main, DIY Sim Studio (en anglais)', 'https://www.diysimstudio.com/2024/06/05/diy-sim-handbrake/'], ['Frein à main, Printables (en anglais)', 'https://www.printables.com/model/453287-load-cell-sim-racing-handbrake-updated-202408']]],
   ['Un pédalier hydraulique', 'Avancé', 'Les pédales SRT de Lebois Racing : plans et fichiers gratuits, notice en français.', 'Entre 100 et 200 € de pièces, avec une imprimante 3D. Le modèle P1 a un vrai frein hydraulique, le GT coûte moins cher. Sous son guide, un utilisateur signale la casse du support de piston : surveillez cette pièce.', [['Lebois Racing, les pédales SRT', 'https://lebois-racing.fr/pedales-srt'], ['Le tutoriel sur racingfr', 'https://www.racingfr.net/wbb/index.php?thread/5707-diy-tuto-fabrication-d-un-p%C3%A9dalier-haut-de-gamme-srt/']]],
   ['Un tendeur de harnais', 'Avancé, avec prudence', 'Un moteur serre le harnais au freinage.', 'Lisez d\'abord la règle de sécurité dans la rubrique Vérins.', [['Voir les tendeurs, rubrique Vérins', '#harnais']]],
@@ -1047,7 +1047,7 @@ const SRC_EMU = {
   do1: ['Forum Dolphin, F-Zero GX (en anglais)', 'https://forums.dolphin-emu.org/Thread-anybody-own-a-logitech-speed-force-racing-wheel-for-gamecube?pid=359133'],
   do2: ['Forum Dolphin, jeux testés (en anglais)', 'https://forums.dolphin-emu.org/Thread-steering-wheel-support-gc-testing-report'],
   sm: ['Supermodel, notice (en anglais)', 'https://github.com/trzy/Supermodel/blob/master/Docs/README.txt'],
-  as1: ['Arcade Systems, guide Model 2 (en anglais)', 'https://arcadesystems.co.uk/blog/post/sega-model-2-emulator-guide'],
+  as1: ['Arcade Controls, volant sur Model 2 (en anglais)', 'https://forum.arcadecontrols.com/index.php/topic,151883.0.html'],
   ffb: ['FFB Arcade Plugin, jeux et installation (en anglais)', 'https://github.com/Boomslangnz/FFBArcadePlugin'],
   ac1: ['Arcade Controls, Fanatec en double (en anglais)', 'https://forum.arcadecontrols.com/index.php?topic=157734.800'],
   ac2: ['Arcade Controls, FFB Arcade Plugin (en anglais)', 'https://forum.arcadecontrols.com/index.php?topic=157734.0'],
@@ -1945,7 +1945,7 @@ const HABITS = [
     ['GCOM, Syncmesh, Lovely, Simagic', '≈ 56 à 75 €', 'Des marques nées avec le simracing. Lovely : modèle Long V2, en trois couleurs.', [['Lovely, chez The French SimRacer', 'https://thefrenchsimracer.com/collections/lovely-sim-racing'], ['DIY Sim Studio, comparatif (en anglais)', DISG]]],
     ['Pour essayer sans se ruiner', 'Selon le magasin', 'De simples gants de karting suffisent pour savoir si vous aimez rouler ganté.', [['DIY Sim Studio, comparatif (en anglais)', DISG]]]], 'mains'],
   ['Les chaussures', 'Une semelle fine laisse sentir la pédale et évite d\'avoir mal sous un frein dur. Vraiment utile au-delà de 30 kg de freinage. Sur un petit pédalier, des chaussettes suffisent.', [
-    ['Alpinestars Tech Gaming', '≈ 70 €', 'Pensées pour le simracing : semelle fine, talon qui glisse bien.', [['F1 Radio Replay, comparatif (en anglais)', 'https://f1radioreplay.com/blog/best-sim-racing-shoes/']]],
+    ['Alpinestars Tech Gaming', '≈ 70 à 75 €', 'Faites pour le simracing, selon la marque : tissu extensible, comme une chaussette, et semelle très fine.', [['Alpinestars, la fiche (en anglais)', 'https://eu.alpinestars.com/products/tech-gaming-shoes']]],
     ['Sparco Hyperdrive, K-Pole et K-Run', 'Hyperdrive ≈ 108 €, converti du dollar', 'Hyperdrive pour le simulateur, K-Pole et K-Run venues du karting. Conseillées avec un capteur de pression.', [['Racing Rig Guide, comparatif (en anglais)', RRGS], ['Simulateur-racing, chaussures', 'https://www.simulateur-racing.com/les-6-meilleures-chaussures-de-simracing/']]],
     ['OMP KS-3', '≈ 120 €', 'Une chaussure de karting, solide et fine.', [['Sim Racing Nerd, chaussures', 'https://simracingnerd.com/chaussures-sim-racing/']]],
     ['Alpinestars Tech-1 et PUMA Speedcat', 'Tech-1 T ≈ 250 €', 'Tech-1 : de vraies chaussures de piste, un luxe au salon. Speedcat : un modèle de ville à semelle fine.', [['DIY Sim Studio, chaussures (en anglais)', DISS]]],
@@ -2096,7 +2096,7 @@ const SC_L = 'https://www.senscritique.com/', NOTES_SC = (() => { const o = {}, 
   m('liste/best_arcade_racing_games/4105610', ['Wreckfest', 'Wreckfest 2']); m('jeuvideo/Beam_NG_drive/critique/58081092', ['BeamNG.drive']); m('liste/2021_jouons_pour_oublier_2020/2913113', ['Euro Truck Simulator 2', 'SnowRunner']); m('top/les_meilleurs_jeux_de_course/2416827', ['Split/Second']); return o; })();
 const NOTES_IGDB = { 'Assetto Corsa': 'assetto-corsa', 'Assetto Corsa Competizione': 'assetto-corsa-competizione', 'Le Mans Ultimate': 'le-mans-ultimate', 'rFactor 2': 'rfactor-2', 'GRID Legends': 'grid-legends', 'DiRT Rally 2.0': 'dirt-rally-2-dot-0', 'EA SPORTS WRC': 'ea-sports-wrc', 'Dakar Desert Rally': 'dakar-desert-rally', 'Wreckfest': 'wreckfest' };
 const SRC_NOTES = [['Steam', 'https://store.steampowered.com/'], ['Metacritic', 'https://www.metacritic.com/game/'], ['SensCritique', 'https://www.senscritique.com/jeuxvideo'], ['IGDB', 'https://www.igdb.com/'], ['ActuGaming', 'https://www.actugaming.net/'], ['Wikipédia', 'https://en.wikipedia.org/']];
-const VID_BOX = [['9a846GRwGR8', 'CrazyPulses', 'DIY button box USB pour 40 € - tuto simracing', 'fr']];
+const VID_BOX = [];
 // Dans SimHub, la version maison de chaque objectif : [phrase, projets de l'atelier]
 const HUB_MAISON = {
   tel: ['Donnez-lui l\'allure d\'un vrai tableau de bord.', ['Un ancien téléphone en vrai tableau de bord', 'Un support de téléphone']],
@@ -2106,3 +2106,42 @@ const HUB_MAISON = {
   flag: ['Environ trois fils à souder et une boîte à imprimer.', ['Un iFlag', 'Des GRID Brows maison', 'Un afficheur de rapport et de drapeaux', 'Un témoin de passage de vitesse', 'Les témoins de voiture à côté']],
   vent: ['Il n\'existe presque que fait maison, pour moins de 100 €.', ['Un générateur de vent']],
 };
+
+/* Moto : une seule rubrique pour tout ce qui existe. Relevé le 27 décembre 2026 */
+// [nom, prix, étape, phrase, [[titre, texte]…], liens]
+const MOTO = [
+  ['Votre manette', 'Rien à acheter', 'Pour commencer', 'Le stick incline la moto, les gâchettes dosent le gaz et le frein. Tous les jeux de moto sont pensés pour elle.',
+    [['Vous dirigez', 'Avec le pouce'], ['Marche sur', 'PC, PlayStation, Xbox'], ['On aime moins', 'Aucune sensation de guidon']], []],
+  ['Un guidon fait maison', '≈ 50 € et du temps', 'Petit budget', 'Des poignées de moto, une carte Arduino Pro Micro et quatre potentiomètres pour le gaz, les freins et l\'embrayage.',
+    [['Vous dirigez', 'Selon votre montage : au guidon ou en vous penchant'], ['Marche sur', 'PC. Un bricoleur a contourné le problème sur PlayStation : son guidon actionne une vraie manette.'], ['Il faut savoir', 'Souder, et recopier un programme Arduino'], ['On aime moins', 'Pas de retour de force']],
+    [['Un guidon USB à 50 €, Instructables (en anglais)', 'https://www.instructables.com/50-Bucks-USB-Bike-Controller'], ['Poignées, freins et embrayage pour GP Bikes, XSimulator (en anglais)', 'https://www.xsimulator.net/community/goto/post?id=251358'], ['La moto en acier de The Q, Hackaday (en anglais)', 'https://hackaday.com/2021/09/04/motorcycle-simulation-rig-is-off-to-the-races']]],
+  ['Moza, guidon MotoGP', 'Prix pas encore annoncé', 'Annoncé pour décembre 2026', 'Un guidon de 62 cm qui remplace le volant sur votre base Moza, de la R3 à la R25. Gaz, frein avant, embrayage et frein arrière au pouce.',
+    [['Vous dirigez', 'Au guidon, avec retour de force. Deux modes : incliner la moto directement, ou contre-braquer comme en vrai.'], ['Marche sur', 'PC. Aucune console annoncée.'], ['Il faut déjà', 'Une base Moza. Les autres marques sont exclues.'], ['On aime moins', 'Rien pour s\'asseoir : le châssis est à faire ou à acheter ailleurs. SuperChicane attend un essai avant de juger le retour de force.']],
+    [['SuperChicane, ce qu\'on sait', 'https://superchicane.fr/moza-motogp-guidon/'], ['Moza, la page officielle (en anglais)', 'https://mozaracing.com/pages/moto-gp'], ['BoxThisLap, la date (en anglais)', 'https://boxthislap.org/moza-motogp-handlebar-december-2026-launch/']]],
+  ['LeanGP Home', '1 899 €', 'En vente', 'Une moto réduite à l\'essentiel : cadre, réservoir, selle et guidon. Vous vous penchez, elle s\'incline. Marque espagnole.',
+    [['Vous dirigez', 'Avec le corps. À son lancement, elle ne lisait que l\'inclinaison, pas le contre-braquage.'], ['Marche sur', 'PC, PlayStation 4, Xbox et d\'autres consoles, sans réglage selon la marque. Pour la PS5, demandez avant d\'acheter.'], ['Place', 'Moins de 1 m², et elle se plie'], ['On aime moins', 'Réservée à la maison. Nous n\'avons trouvé aucun test récent.']],
+    [['LeanGP, le site officiel', 'https://leangp.com/fr/'], ['Road to VR, la présentation de 2018 (en anglais)', 'https://www.roadtovr.com/?p=75892']]],
+  ['Trak Racer TRZ', '1 999 €', 'En précommande', 'Une moto sans moteur : des ressorts et des amortisseurs vous redressent. Elle penche jusqu\'à 40° environ.',
+    [['Vous dirigez', 'Avec le corps et le guidon. Le contre-braquage se désactive.'], ['Marche sur', 'PC. Pas de prise en charge officielle des consoles : il faut un adaptateur vendu à part.'], ['Place', 'Environ 96 × 107 cm, 55 kg. Pilote jusqu\'à 136 kg.'], ['On aime moins', 'La date de livraison a déjà changé plusieurs fois : demandez-la avant de payer.']],
+    [['SuperChicane, au salon de Francfort', 'https://superchicane.fr/trak-racer-motos-truck-et-trois-cockpits-licensies/'], ['Trak Racer, la fiche (en anglais)', 'https://trakracer.eu/products/trz-motorbike-racing-simulator']]],
+  ['Moto Trainer', 'Sur devis', 'Pour les écoles et les salles', 'Vous montez sur une vraie moto, la vôtre par exemple. La machine l\'incline jusqu\'à 60°. C\'est le simulateur sous licence MotoGP.',
+    [['Vous dirigez', 'Avec les vraies commandes de la moto'], ['Marche avec', 'Son logiciel d\'entraînement, et un jeu dans la version MotoGP'], ['Place', '2,70 × 2,40 m'], ['Où essayer', 'Florence, Monza et Saint-Marin. Aucun centre français trouvé.']],
+    [['Moto Trainer, le site officiel', 'https://motorbikesimulator.com/fr/simulateur-de-moto/'], ['RacingGames, la présentation (en anglais)', 'https://racinggames.gg/motogp/bikers-finally-take-the-lead-in-sim-racing-motorbike-bike-motorcycle-moto-gp-rig']]],
+];
+// [vous, notre conseil]
+const MOTO_CAS = [
+  ['Vous voulez juste essayer', 'Gardez votre manette, et prenez un jeu en promotion.'],
+  ['Vous avez une base Moza et un PC', 'Attendez le prix et les premiers essais du guidon. C\'est la piste la plus simple pour vous.'],
+  ['Vous jouez sur console', 'LeanGP est la seule moto d\'ici annoncée pour les consoles. Faites confirmer la vôtre par écrit.'],
+  ['Vous cherchez les sensations sur PC', 'TRZ ou LeanGP. La TRZ ajoute le guidon et le contre-braquage, LeanGP se range plus facilement.'],
+  ['Vous aimez bricoler', 'Commencez par le guidon à 50 €. Vous ferez la moto autour ensuite.'],
+];
+// [jeu, pour quoi, Moza, TRZ, lien]
+const MOTO_JEUX = [
+  ['MotoGP 26', 'Le championnat officiel', 'Oui, retour de force prévu', 'Oui', ['Wikipédia (en anglais)', 'https://en.wikipedia.org/wiki/MotoGP_26']],
+  ['RIDE 6', 'Le plus de motos de route', 'En préparation', 'Oui', ['Steam', 'https://store.steampowered.com/app/2815070/RIDE_6/']],
+  ['GP Bikes', 'La simulation pure. PC seulement, compatible VR', 'Oui', 'Oui', ['Steam', 'https://store.steampowered.com/app/848050/GP_Bikes/']],
+  ['TrackDayR', 'Piste, moto-cross, scooters, side-cars. PC, compatible VR', 'Oui', 'Non cité', ['Steam', 'https://store.steampowered.com/app/1511630/TrackDayR/']],
+  ['TT Isle of Man 3', 'La course sur route de l\'île de Man', 'En préparation', 'Oui', ['Steam', 'https://store.steampowered.com/app/1924170/']],
+];
+DEPARTS.push(['Et si je préférais la moto ?', 'moto', 'Guidons, motos qui penchent et jeux']);

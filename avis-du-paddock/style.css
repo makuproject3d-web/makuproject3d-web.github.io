@@ -177,3 +177,4 @@ dl.fic{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}
 #hmais .mais{margin-top:28px}#hmais .gens{margin-top:12px}
 #cplus{border:0;cursor:pointer}#cplus[hidden]{display:none}
 .fks{padding:18px 20px 22px}.fks .points{margin:12px 0}.fks .btn{margin-top:12px}
+#motl{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px 40px}#motl .fch{display:block}#motl .fch dt{margin-top:12px}#motl .verif{margin-top:14px}
