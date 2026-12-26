@@ -1,0 +1,9 @@
+{
+  "name": "flexkey-simracing",
+  "version": "0.7.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/i18n.mjs && node test/test.mjs"
+  }
+}
