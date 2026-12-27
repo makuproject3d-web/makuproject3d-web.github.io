@@ -460,9 +460,9 @@ const AMELIO = {
    "f"
   ],
   [
-   "Plaques en aluminium (Tuning Kit)",
+   "Patins en métal (Tuning Kit)",
    "≈ 60 €",
-   "Trois plaques, avec un accélérateur élargi pour le talon-pointe. Le frein ne change pas.",
+   "Des patins en métal remplacent ceux d'origine, pour une meilleure adhérence. La Piloterie juge le prix élevé face au pédalier, et conseille d'abord le Load Cell Kit.",
    "https://lapiloterie.com/fanatec-csl-pedals-load-cell-test-avis/",
    "c"
   ],
@@ -1313,7 +1313,7 @@ const GENS = {
 /* Cockpits : ce qu'on peut monter dessus. L et l en cm, nm = limite annoncée, 0 = la marque n'en affiche pas */
 const CH = {
   'Oplite Nitrokart': { L: '100 à 158', l: '49', dim: 'Longueur réglable. Largeur relevée sur la première version, en bas du châssis. 20 kg.', nm: 12, vendu: 'Oui, inclus', change: 'Pas confirmé sur la version 2. Sam et Flo indiquent que la première acceptait un autre siège : demandez à Oplite avant d\'acheter.',
-    base: 'Oplite annonce 12 Nm. La Piloterie l\'a validé à 8 Nm et le déconseille avec une base de 10 à 12 Nm.', ped: 'Capteur de pression jusqu\'à 80 kg. Un frein très dur fait plier le support quand le cockpit est déplié loin.', lev: 'Possible, support en option', frein: 'Possible, même support en option. Les deux ensemble : pas confirmé.',
+    base: 'Oplite annonce 12 Nm. La Piloterie l\'a essayé avec une base de 8 Nm à pleine puissance : châssis assez rigide. Son test ne garantit pas le même résultat avec toutes les bases de 10 ou 12 Nm.', ped: 'Capteur de pression jusqu\'à 80 kg. Un frein très dur fait plier le support quand le cockpit est déplié loin.', lev: 'Possible, support en option', frein: 'Possible, même support en option. Les deux ensemble : pas confirmé.',
     l2: [['Oplite, fiche de la version 2', 'https://oplitegames.com/fr-fr/products/nitrokart-black-v2'], ['La Piloterie, test de la version 2', 'https://lapiloterie.com/test-oplite-nitrokart-2/'], ['Sam et Flo, test de la première version', 'https://lesmeilleursvolants.fr/test-oplite-nitro-kart/'], ['JVTech, dimensions de la première version', 'https://www.jeuxvideo.com/high-tech/tests/test-1558072.htm']] },
   'Trak Racer TR40S': { L: '121', l: '66', dim: '76 cm de large avec le support de levier. 25 kg.', nm: 10, vendu: 'Non', change: 'Oui, le siège de votre choix, fixé par les côtés ou par-dessous. Équerres et glissière en option.',
     base: '10 Nm. Un revendeur annonce 20 Nm : gardez le chiffre de la marque.', ped: 'Plaques déjà percées pour les grandes marques. Pas de limite de freinage affichée.', lev: 'Possible, support en option', frein: 'Possible, support en option',
