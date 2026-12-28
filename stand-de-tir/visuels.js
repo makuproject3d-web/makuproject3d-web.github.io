@@ -18,7 +18,8 @@ const PHOTO = {
   g10: ['xg-1', 'Bilby', 'CC BY 3.0', 'Atari_XG-1_light_gun.jpg'],
   g23: ['g-con-3', 'Chinpokomon5', 'CC BY-SA 3.0', 'Guncon-3.jpg', 'Version japonaise, photo recadrée'],
   g28: ['aim-ps-vr', 'ArlindoPereira', 'CC BY 4.0', 'PlayStation_VR_Aim_Controller_facing_left,_turned_on.jpg', 'Photo recadrée'],
-  // Pistolets modernes : OpenFIRE (photo CC0) Retro Shooter et Blamcon (avec leur accord).
+  // Pistolets modernes : OpenFIRE (photo CC0), Sinden, Retro Shooter et Blamcon (avec leur accord).
+  m0: ['m-sinden', 'Sinden', '', '', 'La version bleue', 'https://sindenlightgun.com/'],
   m2: ['m-openfire', 'theo.minuspoint.com, CC0', '', '', 'Un G-Con 2 équipé d\'OpenFIRE par un particulier, photo recadrée'],
   m3: ['m-rs3', 'Retro Shooter', '', '', '', 'https://retroshooter.com/rs3-reaper/'],
   m4: ['m-blamcon', 'Blamcon', '', '', 'Un des nombreux modèles de Blamcon', 'https://blamcon.com/'],
@@ -119,7 +120,7 @@ const PHOTO_C = {
 const PROG = {
   'Batocera': ['batocera', 'https://batocera.org/'], 'RetroBat': ['retrobat', 'https://www.retrobat.org/'], 'Recalbox': ['recalbox', 'https://www.recalbox.com/fr'],
   'LaunchBox et Big Box': ['launchbox', 'https://www.launchbox-app.com/'], 'HyperSpin 2': ['hyperspin', 'https://hyperspin-fe.com/'], 'RetroFE': ['retrofe', 'https://github.com/CoinOPS-Official/RetroFE'], 'MiSTer': ['mister', 'https://mister-devel.github.io/MkDocs_MiSTer/'],
-  'TeknoParrot': ['teknoparrot', 'https://teknoparrot.com/'], 'DemulShooter, devenu U-Shoot': ['demulshooter', 'https://github.com/argonlefou/U-Shoot'], 'Logiciel Sinden': ['', 'https://sindenlightgun.com/drivers/'],
+  'TeknoParrot': ['teknoparrot', 'https://teknoparrot.com/'], 'DemulShooter, devenu U-Shoot': ['demulshooter', 'https://github.com/argonlefou/U-Shoot'], 'Logiciel Sinden': ['sinden', 'https://sindenlightgun.com/drivers/'],
   'RetroArch': ['retroarch', 'https://www.retroarch.com/'], 'Mesen': ['mesen', 'https://www.mesen.ca/'], 'FCEUmm': ['', 'https://github.com/libretro/libretro-fceumm'], 'Genesis Plus GX': ['', 'https://github.com/ekeeke/Genesis-Plus-GX'], 'Beetle Saturn': ['', 'https://github.com/libretro/beetle-saturn-libretro'],
   'Snes9x': ['snes9x', 'https://www.snes9x.com/'], 'DuckStation': ['duckstation', 'https://github.com/stenzek/duckstation'], 'Flycast': ['flycast', 'https://github.com/flyinghead/flycast'], 'PCSX2': ['pcsx2', 'https://pcsx2.net/'], 'RPCS3': ['rpcs3', 'https://rpcs3.net/'], 'Dolphin': ['dolphin', 'https://dolphin-emu.org/'], 'MAME': ['mame', 'https://www.mamedev.org/'],
   'Model 2 Emulator': ['model2', '', 'Son site officiel ne répond plus (27 décembre 2026).'], 'Supermodel': ['supermodel', 'https://github.com/trzy/Supermodel'], 'Hypseus Singe': ['hypseus', 'https://github.com/DirtBagXon/hypseus-singe'],

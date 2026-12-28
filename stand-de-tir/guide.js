@@ -34,7 +34,7 @@ const S_ = {
 
 /* ---- 1. Comparer les pistolets ---- */
 const DUELP = [
-  [{html: 'Sinden'}, 'Rien', 'Un cadre blanc autour du jeu', '4 sur 5', '1,5 fois la diagonale', 'En option, alimenté par le port USB', 'Un logiciel à régler. Il reste ouvert pendant le jeu.', 'Le plus simple à poser : aucun capteur à fixer. Il faut laisser tout le cadre visible.'],
+  [{html: '<img class="mini" src="img/m-sinden.webp" alt="" loading="lazy">Sinden'}, 'Rien', 'Un cadre blanc autour du jeu', '4 sur 5', '1,5 fois la diagonale', 'En option, alimenté par le port USB', 'Un logiciel à régler. Il reste ouvert pendant le jeu.', 'Le plus simple à poser : aucun capteur à fixer. Il faut laisser tout le cadre visible.'],
   [{html: 'GUN4IR'}, 'Quatre groupes de LED, au milieu de chaque côté', 'Entière', '5 sur 5', '2 fois la diagonale, ou 1,2 avec une lentille large', 'Selon le montage, avec sa propre alimentation', 'Soudure, ou pistolet acheté monté. Réglage une fois sous Windows.', 'Le plus proche d\'une vraie borne : il se monte dans une coque d\'arcade.'],
   [{html: '<img class="mini" src="img/m-openfire.webp" alt="" loading="lazy">OpenFIRE'}, 'Quatre LED, en losange ou en rectangle', 'Entière', 'Pas encore noté', 'Dépend de la lentille et des LED', 'Selon le montage, 12 ou 24 V', 'Soudure. Programme libre et gratuit.', 'Comme le GUN4IR, sans licence à payer.'],
   [{html: '<img class="mini" src="img/m-rs3.webp" alt="" loading="lazy">Retro Shooter RS3'}, 'Quatre capteurs, près des coins', 'Entière', '3 sur 5', '2 fois la diagonale', 'La culasse recule vraiment. Alimentation 24 V à part.', 'Aucun pilote. Un calibrage en quatre tirs.', 'Une version pour borne existe, avec câble gainé et platine à fixer.'],
