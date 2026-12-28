@@ -2157,3 +2157,13 @@ const MOTO_JEUX = [
   ['TT Isle of Man 3', 'La course sur route de l\'île de Man', 'En préparation', 'Oui', ['Steam', 'https://store.steampowered.com/app/1924170/']],
 ];
 DEPARTS.push(['Et si je préférais la moto ?', 'moto', 'Guidons, motos qui penchent et jeux']);
+
+/* SimHub, le complément Track Thirty Two (anciennement Daniel Newman Racing, DNR). Relevé le 28 décembre 2026 */
+const COMPL_T32 = {
+  bloc: [
+    ['Gratuit', ['Le complément à installer dans SimHub.', 'Tous leurs tableaux de bord, à télécharger.', 'Les lumières de régime de base.']],
+    ['Payant, ≈ 4 à 12 € par mois', ['Régler les couleurs, les lumières et les affichages à son goût.', 'Les affichages par-dessus le jeu, le classement virage par virage, l\'analyse des tours et la radio d\'équipe, disponible en français.', 'Essai de 7 jours, sans carte bancaire.']],
+  ],
+  faire: ['Installez d\'abord SimHub, puis fermez-le.', 'Créez un compte gratuit sur leur site et téléchargez le complément.', 'Installez-le, ouvrez SimHub et connectez-vous une fois.', 'Choisissez un tableau de bord, puis déclarez votre matériel dans le complément.'],
+  l: [['Track Thirty Two, le site', 'https://www.trackthirtytwo.com/fr'], ['Track Thirty Two, les prix', 'https://www.trackthirtytwo.com/fr/pricing'], ['Track Thirty Two, bien démarrer (en anglais)', 'https://www.trackthirtytwo.com/getting-started']],
+};
