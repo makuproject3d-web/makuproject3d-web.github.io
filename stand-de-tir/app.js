@@ -8,6 +8,8 @@ const liens = l => l.length ? '<div class="src">' + l.map(x => !x[1] ? `<span>${
 const ecran = e => e === 'plat' ? '<span class="badge plat">Marche sur écran plat</span>' : '<span class="badge tube">Écran à tube obligatoire</span>';
 const virg = n => n.toFixed(1).replace('.', ',');
 const sans = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const cherch = s => ' ' + sans(s).replace(/[’']s(?![a-z])/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const trouve = (q, ...l) => { const k = cherch(q); return k === ' ' || l.some(x => cherch(x).includes(k.trim())) || l.some(x => sans(x).includes(sans(q.trim()))); };
 const pl = (n, a, b) => n + '\u00a0' + (n > 1 ? b : a);
 
 // Sur téléphone, chaque ligne de tableau devient une carte : les cellules portent leur titre
@@ -17,7 +19,7 @@ const titres = z => z.querySelectorAll('table').forEach(b => { const h = [...b.q
 const MENU = [
   ['Accueil', 'Accueil', [['debut', 'Accueil', 'Accueil']]],
   ['Consoles d\'origine', 'Origine', [['ecrans', 'Quel écran ?', 'Écran'], ['consoles', 'Machines', 'Machines'], ['pistolets', 'Pistolets d\'origine', 'Pistolets'], ['gestes', 'Sans pistolet', 'Sans pistolet']]],
-  ['Jeux', 'Jeux', [['jeux', 'Jeux notés', 'Jeux notés'], ['arcade', 'Bornes en photo', 'Bornes']]],
+  ['Jeux', 'Jeux', [['jeux', 'Jeux notés', 'Jeux notés'], ['rails', 'Rail shooters sans pistolet', 'Rail shooters'], ['arcade', 'Bornes en photo', 'Bornes']]],
   ['Jouer aujourd\'hui', 'Moderne', [['modernes', 'Pistolets modernes', 'Pistolets'], ['emulation', 'Émulation', 'Émulation'], ['config', 'Configurer', 'Configurer'], ['borne', 'Monter sa borne', 'Borne']]],
   ['Communauté', 'Forums', [['forums', 'Forums et sites', 'Forums et sites'], ['sources', 'Sources', 'Sources']]],
 ];
@@ -39,7 +41,7 @@ function voir() {
   if (v === 'emulation' && arg === 'arcade') return $('cartes').scrollIntoView();
   scrollTo(0, 0);
 }
-const ETAT = {jeux: {q: '', c: '', e: '', g: '', o: 'note'}, consoles: {f: ''}, pistolets: {e: '', c: ''}, arcade: {m: '', q: ''}, config: {g: 'sinden', o: 'batocera'}};
+const ETAT = {jeux: {q: '', c: '', e: '', g: '', o: 'note'}, consoles: {f: ''}, pistolets: {e: '', c: ''}, arcade: {m: '', q: ''}, rails: {q: '', k: '', m: '', o: 'nom'}, config: {g: 'sinden', o: 'batocera'}};
 
 const opt = (l, v) => l.map(o => `<option value="${X(o[0])}"${o[0] === v ? ' selected' : ''}>${t(o[1])}</option>`).join('');
 const sel = (id, nom, l, v) => `<label class="ch">${t(nom)}<select data-k="${id}">${opt(l, v)}</select></label>`;
@@ -158,9 +160,9 @@ function posePaquet(m) { m.src = 'data:image/webp;base64,' + PAQ[m.dataset.paq][
 const veille = new IntersectionObserver(L => L.forEach(e => { if (!e.isIntersecting) return; veille.unobserve(e.target); const i = e.target.dataset.paq; if (i === undefined) return; if (PAQ[i]) return posePaquet(e.target); if (i in PAQ) return; PAQ[i] = 0; const c = document.createElement('script'); c.src = (typeof PAQUETS === 'string' ? PAQUETS : 'prive/jeux-') + i + '.js'; document.head.append(c); }), { rootMargin: '600px' });
 new MutationObserver(() => document.querySelectorAll('img[data-paq]').forEach(m => veille.observe(m))).observe(document.body, { childList: true, subtree: true });
 const vue1 = (g, alt, leg, brut) => `<figure><img ${g[4] === undefined ? `src="img/jeux/${g[0]}.webp"` : `data-paq="${g[4]}" data-img="${g[0]}"`} width="${g[2]}" height="${g[3]}" alt="${X(alt)}" loading="lazy"><figcaption>${t(leg)}${brut || ''}</figcaption></figure>`;
-const SRCB = { a: 'Arcade Database', b: 'BMI Gaming', h: 'Highway Games', l: 'LaunchBox Games Database', p: 'PrimeTime Amusements', k: 'International Arcade Museum', r: 'PinRepair', w: 'Wikipédia', u: 'trouvée en ligne, auteur inconnu' };
+const SRCB = { a: 'ProgettoSnaps, d\'AntoPISA, trouvée sur Arcade Database', b: 'BMI Gaming', h: 'Highway Games', l: 'LaunchBox Games Database', p: 'PrimeTime Amusements', k: 'International Arcade Museum', r: 'PinRepair', w: 'Wikipédia', u: 'trouvée en ligne, auteur inconnu' };
 const URLB = { a: 'https://adb.arcadeitalia.net', b: 'https://www.bmigaming.com', h: 'https://www.highwaygames.com', l: 'https://gamesdb.launchbox-app.com', p: 'https://primetimeamusements.com', k: 'https://www.arcade-museum.com', r: 'https://www.pinrepair.com', w: 'https://en.wikipedia.org' };
-const lienB = g => { const k = g[1].toLowerCase(); return t(/[A-Z]/.test(g[1]) ? 'affiche de l\'époque, ' : 'photo ') + (URLB[k] ? `<a href="${URLB[k]}" target="_blank" rel="noopener">${t(SRCB[k])}</a>` : t(SRCB[k])); };
+const lienB = g => { const k = g[1].toLowerCase(); if (k === 'a') return t(g[1] === 'A' ? 'affiche de l\'époque, ' : 'photo ') + `<a href="https://www.progettosnaps.net" target="_blank" rel="noopener">ProgettoSnaps (AntoPISA)</a>, ${t('trouvée sur')} <a href="${URLB.a}" target="_blank" rel="noopener">Arcade Database</a>`; return t(/[A-Z]/.test(g[1]) ? 'affiche de l\'époque, ' : 'photo ') + (URLB[k] ? `<a href="${URLB[k]}" target="_blank" rel="noopener">${t(SRCB[k])}</a>` : t(SRCB[k])); };
 // Demande de retrait : ouvre un mail déjà rempli
 const retrait = n => `mailto:${CONFIG.contact}?subject=${encodeURIComponent('Demande de retrait d\'image : ' + n)}&body=${encodeURIComponent('Bonjour,\n\nJe demande le retrait de l\'image suivante : ' + n + '\nJe suis (auteur, propriétaire, personne visible) : \n\nMerci.')}`;
 // Lettre majuscule : aucune photo trouvée, on montre l'affiche de l'époque.
@@ -213,8 +215,8 @@ function lettresJeux(l) {
 $('a-jeux').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; ETAT.jeux.l = b.dataset.l === ETAT.jeux.l ? '' : b.dataset.l; plafond = 40; listeJeux(); $('a-jeux').querySelector('[aria-pressed="true"]').focus({preventScroll: true}); };
 function listeJeux() {
   const s = ETAT.jeux, q = sans(s.q.trim()), arc = s.k === 'arcade';
-  const maison = J.filter(j => (!q || sans(j.n).includes(q) || (j.r || []).some(i => sans(AR[i][0]).includes(q))) && (!s.c || j.v[s.c]) && (!s.g || j.t === s.g) && (!s.p || j.p) && (!s.a || Object.keys(j.v).some(c => j.m[c][0].includes(s.a) && (!s.c || c === s.c))) && (!s.i || (s.i === 'jp') === !!j.i) && (!s.k || s.k === 'console' || j.r) && (!s.b || (j.r || []).some(i => typeB(AR[i]) === s.b)) && (!s.e || Object.keys(j.v).some(c => ECR[c] === s.e && (!s.c || c === s.c))));
-  const seules = s.c || s.e || s.g || s.p || s.a || (s.k && !arc) ? [] : AR.filter((r, i) => !LIEES.has(i) && (!s.b || typeB(r) === s.b) && (!s.i || (s.i === 'jp') === !!(TXA[r[0]] && TXA[r[0]][2])) && (!q || sans(r[0]).includes(q)));
+  const maison = J.filter(j => (!q || trouve(s.q, j.n, ...(j.r || []).map(i => AR[i][0]))) && (!s.c || j.v[s.c]) && (!s.g || j.t === s.g) && (!s.p || j.p) && (!s.a || Object.keys(j.v).some(c => j.m[c][0].includes(s.a) && (!s.c || c === s.c))) && (!s.i || (s.i === 'jp') === !!j.i) && (!s.k || s.k === 'console' || j.r) && (!s.b || (j.r || []).some(i => typeB(AR[i]) === s.b)) && (!s.e || Object.keys(j.v).some(c => ECR[c] === s.e && (!s.c || c === s.c))));
+  const seules = s.c || s.e || s.g || s.p || s.a || (s.k && !arc) ? [] : AR.filter((r, i) => !LIEES.has(i) && (!s.b || typeB(r) === s.b) && (!s.i || (s.i === 'jp') === !!(TXA[r[0]] && TXA[r[0]][2])) && (!q || trouve(s.q, r[0])));
   const nc = j => { if (arc) { const l = j.r.map(i => moyA(AR[i])).filter(x => x !== null); return l.length ? Math.max(...l) : -1; } const x = note(j, s.c); return x ? x[0] : -1; };
   let l = [...maison.map(j => ({n: j.n, a: arc ? parseInt(AR[j.r[0]][1]) : j.a, v: nc(j), h: () => carteJ(j, s)})), ...seules.map(r => ({n: r[0], a: parseInt(r[1]), v: moyA(r) ?? -1, b: 1, h: () => carteA(r)}))];
   lettresJeux(l);
@@ -223,10 +225,31 @@ function listeJeux() {
   l.sort(s.o === 'nom' ? (a, b) => a.n.localeCompare(b.n, 'fr') : s.o === 'an' ? (a, b) => a.a - b.a : (a, b) => b.v - a.v || a.n.localeCompare(b.n, 'fr'));
   if (q) l.sort((a, b) => (sans(b.n) === q) - (sans(a.n) === q));
   $('n-jeux').textContent = l.length ? pl(l.length, 'jeu', 'jeux') + (s.l === '#' ? ' avec un autre signe au début' : s.l === '0-9' ? ' avec un chiffre au début' : s.l ? ` à la lettre ${s.l}` : '') + (!nB || s.k || s.c || s.e || s.g || s.p ? '' : `, dont ${nB} sur borne seulement`) : 'Aucun jeu ne correspond. Retirez un filtre, ou cherchez dans la liste complète de la page Machines.';
+  const aussi = q ? RS.filter(r => trouve(s.q, r[0])) : []; $('v-rails').hidden = !aussi.length; $('v-rails').innerHTML = aussi.length ? `${t(aussi.length > 1 ? 'Aussi, sans pistolet :' : 'Aussi, sans pistolet :')} ${aussi.slice(0, 6).map(r => `<b>${t(r[0])}</b>`).join(', ')}. <a href="#rails">${t('Voir les rail shooters sans pistolet')}</a>` : '';
   $('n-arme').hidden = !s.b;
   $('cabelas').hidden = (!!s.l && s.l !== 'C') || !(!q || 'cabelas'.includes(q.replace(/[^a-z]/g, '').slice(0, 7))) || !!s.p || s.k === 'arcade' || s.k === 'deux';
   $('l-jeux').innerHTML = l.slice(0, plafond).map(x => x.h()).join('') + (l.length > plafond ? `<p><button type="button" class="suite" id="suite">${t(`Afficher la suite (${l.length - plafond})`)}</button></p>` : '');
   if ($('suite')) $('suite').onclick = () => { const k = plafond; plafond += 40; listeJeux(); const e = $('l-jeux').children[k]; e.tabIndex = -1; e.focus({preventScroll: true}); };
+}
+
+// Rail shooters sans pistolet
+const CODEM = Object.fromEntries(C.map(c => [c[1], c[0]])); Object.assign(CODEM, { 'NES': 'NES', 'PlayStation 4': 'PS4', 'PlayStation 5': 'PS5', 'Amiga': 'AMI' });
+const pucM = n => `<span class="pcon" style="--c:${COUL[CODEM[n]] || '#455a64'}">${t(n)}</span>`;
+const moyR = r => r[7].length ? r[7].reduce((s, x) => s + x[2], 0) / r[7].length : null;
+function carteR(r) {
+  const m = moyR(r), u = r[1] + ' ' + (r[2] ? 'arcade' : r[3][0] || '');
+  return `<article class="jeu"><div class="notes"><div class="score${m === null ? ' vide' : ''}">${m === null ? 'Sans note' : virg(m) + `<small>${t('sur 10, ' + [...new Set(r[7].map(x => x[1]))].join(' et '))}</small>`}</div></div><div><h4>${t(r[0])}${r[2] ? ' <span class="badge arc">Arcade</span>' : ''}${r[3].length ? ' <span class="badge con">Console</span>' : ''}${r[9] ? ' <span class="badge jp">Japon seulement</span>' : ''}</h4>${r[3].length ? `<p class="pcons">${r[3].map(pucM).join('')}</p>` : ''}<p class="sous">${r[1]}</p><p>${t(r[5])}</p>${r[6] ? `<p><b>${t('À savoir.')}</b> ${t(r[6])}</p>` : ''}<dl class="fa"><dt>On joue avec</dt><dd>${t(r[4])}</dd></dl><p class="voirj"><a href="${X(yt(r[0], u))}" target="_blank" rel="noopener">${t('Chercher une vidéo du jeu')}</a><a href="${X(r[2] && !r[3].length ? `https://www.google.com/search?udm=2&q=${encodeURIComponent(r[0] + ' arcade cabinet')}` : mg(r[0]))}" target="_blank" rel="noopener">${t(r[2] && !r[3].length ? 'Chercher une photo de la borne' : 'Boîte et captures')}</a></p><details><summary>Sources</summary>${liens([...r[7].map(x => [`${x[0]}, ${x[1]} : ${virg(x[2])}`, x[3]]), ...r[8]])}</details></div></article>`;
+}
+function filtresRails() {
+  const s = ETAT.rails, M_ = [...new Set(RS.flatMap(r => r[3]))].sort((x, y) => x.localeCompare(y, 'fr'));
+  $('f-rails').innerHTML = `<label class="ch">Titre<input type="search" data-k="q" value="${X(s.q)}"></label>` + sel('k', 'Version', [['', 'Console et arcade'], ['console', 'Sur console ou ordinateur'], ['arcade', 'Sur borne d\'arcade']], s.k) + sel('m', 'Machine', [['', 'Toutes'], ...M_.map(x => [x, x])], s.m) + sel('o', 'Trier par', [['nom', 'Titre'], ['note', 'Note'], ['an', 'Année']], s.o);
+  listeRails();
+}
+function listeRails() {
+  const s = ETAT.rails, l = RS.filter(r => (!s.q.trim() || trouve(s.q, r[0])) && (!s.m || r[3].includes(s.m)) && (!s.k || (s.k === 'arcade' ? r[2] : r[3].length)));
+  l.sort((x, y) => (s.o === 'an' ? x[1] - y[1] : s.o === 'note' ? (moyR(y) ?? -1) - (moyR(x) ?? -1) : 0) || x[0].localeCompare(y[0], 'fr'));
+  $('n-rails').textContent = l.length ? pl(l.length, 'jeu', 'jeux') : 'Aucun jeu ne correspond. Retirez un filtre, ou cherchez dans la page Jeux notés.';
+  $('l-rails').innerHTML = l.map(carteR).join('');
 }
 
 // Sans pistolet
@@ -259,7 +282,7 @@ const AUTB = AR.filter(r => !PHOTO_A[r[0]] && (IMG.A[r[0]] || {}).C).sort((x, y)
 if (AUTB.length) { const d = $('g-autres'); d.hidden = false; d.innerHTML = `<summary>${t(`Voir ${AUTB.length} autres bornes en images`)}</summary><div class="gal"></div>`; d.ontoggle = () => { const g = d.lastChild; if (d.open && !g.firstChild) g.innerHTML = AUTB.map(r => vue1(IMG.A[r[0]].C, 'Photo de la borne ' + r[0], '§').replace(/<figcaption>.*?<\/figcaption>/, () => `<figcaption><b>${t(r[0])}</b>${t(r[1])}<small>${lienB(IMG.A[r[0]].C).replace(/^./, c => c.toUpperCase())}. <a href="${X(retrait('borne ' + r[0]))}">${t('Retrait')}</a></small></figcaption>`)).join(''); }; }
 function filtresArcade() { $('f-arcade').innerHTML = `<label class="ch">Votre jeu<input type="search" data-k="q"></label>` + sel('m', 'Marque', [['', 'Toutes'], ...[...new Set(A.map(a => a[0]))].map(x => [x, x])], ETAT.arcade.m); listeArcade(); }
 function listeArcade() {
-  const q = sans(ETAT.arcade.q.trim()), l = A.filter(a => (!ETAT.arcade.m || a[0] === ETAT.arcade.m) && (!q || sans(a[1] + ' ' + a[3]).includes(q)));
+  const q = sans(ETAT.arcade.q.trim()), l = A.filter(a => (!ETAT.arcade.m || a[0] === ETAT.arcade.m) && (!q || trouve(ETAT.arcade.q, a[1] + ' ' + a[3])));
   $('n-arcade').textContent = l.length ? pl(l.length, 'famille de cartes', 'familles de cartes') : 'Aucune carte ne correspond. Essayez un titre plus court, en anglais.';
   $('t-arcade').innerHTML = `<table><thead><tr><th>Marque</th><th>Carte</th><th>Années</th><th>Jeux de pistolet</th><th>Programme</th><th>État</th><th>Sources</th></tr></thead><tbody>${l.map(a => `<tr>${[a[0], a[1], a[2], a[3].replace(/;/g, ','), a[4]].map((x, k) => `<td>${k === 1 && PHOTO_C[x] ? mini(PHOTO_C[x], x) : ''}${t(x)}${k === 3 ? vuesB(a[3]) : k === 4 ? logosP(x) : ''}</td>`).join('')}<td${a[5] === 'bon' ? ' class="oui"' : ''}>${t(a[5][0].toUpperCase() + a[5].slice(1))}</td><td>${a[6].map(x => `<a href="${X(x[1])}" target="_blank" rel="noopener">${t(x[0])}</a>`).join('')}</td></tr>`).join('')}</tbody></table>`; titres($('t-arcade'));
 }
@@ -338,7 +361,7 @@ function conseil() {
 }
 $('quiz').oninput = e => { REP[e.target.dataset.k] = e.target.value; conseil(); };
 const TOT = new Set([...Object.values(LI).join(';').split(';')].map(x => sans(x.trim())));
-$('chiffres').innerHTML = [[C.length, 'familles de machines', 'consoles'], [new Set(GR.flatMap(g => g.slice(3, 7).flat())).size, 'pistolets d\'origine', 'pistolets'], [J.length + AR.length - LIEES.size, 'jeux, console et arcade', 'jeux'], [M.length, 'pistolets modernes', 'modernes'], [LA.length, 'jeux de borne', 'jeux-arcade']].map(x => `<a href="#${x[2]}"><b>${x[0]}</b>${t(x[1])}</a>`).join('');
+$('chiffres').innerHTML = [[C.length, 'familles de machines', 'consoles'], [new Set(GR.flatMap(g => g.slice(3, 7).flat())).size, 'pistolets d\'origine', 'pistolets'], [J.length + AR.length - LIEES.size, 'jeux, console et arcade', 'jeux'], [M.length, 'pistolets modernes', 'modernes'], [RS.length, 'rail shooters sans pistolet', 'rails'], [AR.length, 'jeux de borne', 'jeux-arcade']].map(x => `<a href="#${x[2]}"><b>${x[0]}</b>${t(x[1])}</a>`).join('');
 
 // Accueil : la télé. Les images changent lentement, sans flash.
 const TV = {e: 'tube', g: 'lumiere', n: 0};
@@ -380,6 +403,7 @@ Object.values(PHOTO).filter(p => p[3]).forEach(p => ajoute('Photo ' + p[3].repla
 AR.forEach(r => r[4] && ajoute('Classement des jeux d\'arcade d\'AntoPISA (en anglais)', r[4][1])); J.forEach(j => (j.p || []).forEach(p => p[1][1] && ajoute(...p[1]))); G2.forEach(g => g[5][1] && ajoute(...g[5])); AG.forEach(a => ajoute(...a[7]));
 Object.values(S_).forEach(z => ajoute(...z)); [...STEP.map(s => s[3]), ...Object.values(CFG.gun).map(g => g[2]), ...Object.values(CFG.os).map(o => o[3])].flat().forEach(z => ajoute(...z));
 [[C, 7], [G, 10], [M, 9], [F, 6], [O, 4], [E, 5], [A, 6], [N, 3], [K, 5]].forEach(([l, i]) => l.forEach(x => x[i].forEach(z => ajoute(z[0], z[1]))));
+Object.values(TXA).forEach(x => x[3].forEach(z => ajoute(...z))); RS.forEach(r => { r[7].forEach(z => ajoute(`${z[0]}, notes`, z[3])); r[8].forEach(z => ajoute(...z)); });
 J.forEach(j => { j.s.forEach(z => ajoute(`${z[0]}, notes`, z[3])); j.l.forEach(z => ajoute(z[0], z[1])); });
 const joli = (h, u, n) => h === 'en.wikipedia.org' ? decodeURIComponent(u.split('/wiki/')[1] || n).replace(/_/g, ' ') : n;
 $('refn').textContent = `${[...SITES.values()].reduce((a, m) => a + m.size, 0)} pages, sur ${SITES.size} sites.`;
@@ -393,8 +417,8 @@ const ext = (u, n) => `<a href="${X(u)}" target="_blank" rel="noopener">${t(n)}<
 $('haut').innerHTML = (CONFIG.projets ? ext(CONFIG.projets, 'Tous nos projets') : '') + (CONFIG.don ? ext(CONFIG.don, 'Soutenir') : '');
 $('res').innerHTML = CONFIG.reseaux.map(r => ext(r[1], r[0])).join(''); $('don').innerHTML = CONFIG.don ? ext(CONFIG.don, 'Offrir un café pour soutenir le projet') : '';
 
-brancher('f-consoles', () => ETAT.consoles, listeConsoles); brancher('f-pistolets', () => ETAT.pistolets, listePistolets); brancher('f-jeux', () => ETAT.jeux, () => { plafond = 40; if (ETAT.jeux.q !== ETAT.jeux.q0) { ETAT.jeux.q0 = ETAT.jeux.q; ETAT.jeux.l = ''; } listeJeux(); }); brancher('f-arcade', () => ETAT.arcade, listeArcade); brancher('f-config', () => ETAT.config, listeConfig);
-filtresConsoles(); filtresPistolets(); filtresJeux(); filtresConfig(); document.querySelectorAll('.tab:not(#t-arcade)').forEach(titres); filtresArcade();  conseil(); tele(); addEventListener('hashchange', voir); voir();
+brancher('f-consoles', () => ETAT.consoles, listeConsoles); brancher('f-pistolets', () => ETAT.pistolets, listePistolets); brancher('f-jeux', () => ETAT.jeux, () => { plafond = 40; if (ETAT.jeux.q !== ETAT.jeux.q0) { ETAT.jeux.q0 = ETAT.jeux.q; ETAT.jeux.l = ''; } listeJeux(); }); brancher('f-arcade', () => ETAT.arcade, listeArcade); brancher('f-rails', () => ETAT.rails, listeRails); brancher('f-config', () => ETAT.config, listeConfig);
+filtresConsoles(); filtresPistolets(); filtresJeux(); filtresRails(); filtresConfig(); document.querySelectorAll('.tab:not(#t-arcade)').forEach(titres); filtresArcade();  conseil(); tele(); addEventListener('hashchange', voir); voir();
 
 // Autres Cabela's
 $('cabelas').innerHTML = `<summary>${t('Les autres Cabela\'s, à la manette')} <span>${CAB[1].length}</span></summary><p>${t('Ces jeux de chasse n\'ont pas de pistolet connu. Ils sont là pour ne pas les confondre avec ceux du dessus. Notes d\'IGN, sur 10.')}</p><div class="tab"><table><thead><tr><th>Jeu</th><th>Notes par machine</th></tr></thead><tbody>${CAB[1].map(g => `<tr><td>${t(g[0])}</td><td>${g[1].map(v => t(v[0]) + ' : ' + virg(v[1])).join(', ')}</td></tr>`).join('')}</tbody></table></div>${liens([['IGN, la base de notes (en anglais)', CAB[0]]])}`;
