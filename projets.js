@@ -12,7 +12,7 @@ const PROJETS = [
   { nom: 'FlexKey simracing', style: 'orange', image: 'simracing.webp', etat: 'ligne', lien: 'https://makuproject3d-web.github.io/flexkey-simracing/', code: 'https://github.com/makuproject3d-web/makuproject3d-web.github.io/tree/main/flexkey-simracing',
     fr: { t: 'Des pièces pour votre cockpit', d: 'Cache-câbles, clips pour tube et profilé, support d\'alimentation, support de volant et support de téléphone réglable. Prototype : rien n\'est encore imprimé.', b: 'Ouvrir l\'outil' },
     en: { t: 'Parts for your rig', d: 'Cable cover, clips for tubes and profiles, power supply bracket, wheel hanger and adjustable phone holder. Prototype: nothing has been printed yet.', b: 'Open the tool' } },
-  { nom: 'Le stand de tir', style: 'lilas', image: 'stand-de-tir.svg', etat: 'bientot', lien: 'https://makuproject3d-web.github.io/stand-de-tir/', code: 'https://github.com/makuproject3d-web/makuproject3d-web.github.io/tree/main/stand-de-tir',
+  { nom: 'Le stand de tir', style: 'lilas', image: 'stand-de-tir.svg', etat: 'ligne', lien: 'https://makuproject3d-web.github.io/stand-de-tir/', code: 'https://github.com/makuproject3d-web/makuproject3d-web.github.io/tree/main/stand-de-tir',
     fr: { t: 'Les jeux de pistolet, de la console à la borne', d: 'Quels jeux existent, quel pistolet il faut pour chaque machine, et comment y rejouer aujourd\'hui sur un écran récent ou une borne faite maison.', b: 'Ouvrir le site' },
     en: { t: 'Light gun games, from console to arcade', d: 'Which games exist, which gun each machine needs, and how to play them today on a modern screen or a home-built cabinet. In French for now.', b: 'Open the site' } },
 ];

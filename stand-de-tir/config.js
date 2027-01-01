@@ -1,7 +1,7 @@
 // Réglages du site
 const CONFIG = {
   // true : version de travail, avec un bandeau. Au lancement : false, et retirez la ligne « robots » de index.html.
-  demo: true,
+  demo: false,
   // Lien de don. Vide : aucun bouton n'est affiché.
   don: 'https://ko-fi.com/makuproject3d',
   // Page qui regroupe tous les projets. Vide : lien masqué.
