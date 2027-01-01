@@ -4,9 +4,10 @@
 <meta name="claude:search" content="Un guide gratuit sur les jeux vidéo de pistolet : toutes les consoles, les pistolets d'origine et leurs capteurs, les jeux notés avec la meilleure version, l'écran cathodique expliqué, les pistolets modernes pour écran plat, l'émulation et les bornes d'arcade. Une télé dessinée permet de tirer sur un canard et de voir ce que le pistolet perçoit.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
+<script src="langue.js"></script>
 </head><body>
 <p id="demo" hidden></p>
-<div class="haut"><a class="logo" href="#debut">Le stand de tir</a><div id="haut"></div></div>
+<div class="haut"><a class="logo" href="#debut">Le stand de tir</a><div id="haut"></div><div data-langue></div></div>
 <nav aria-label="Rubriques"><div id="menu"></div><div id="sous" hidden></div></nav>
 <main>
 <section class="vue" id="debut"><div class="scene"><div class="in duo">
@@ -62,7 +63,15 @@
 <h3>Sur une vraie console ?</h3><p>Trois pistes existent. L’AimTrak a un mode GunCon pour la PS2, le LightConn vise les jeux Dreamcast, et le Hyper Blaster HD marche avec Duck Hunt sur NES. La page Machines dit quoi choisir, console par console.</p><p>Des bricoleurs ont relié un Sinden à une PS1 et à une PS2 d’origine, avec un montage électronique. Ce n’est pas un produit fini. Pour une vraie console, un écran à tube et le pistolet d’époque restent le plus simple.</p><div class="src" id="src-reel"></div></div></section>
 
 <section class="vue" id="emulation" hidden><div class="in"><h2>L’émulation</h2><p class="chapo">Un seul PC peut réunir toutes ces machines. Il faut trois choses : une interface pour choisir les jeux, un émulateur par machine, et un pistolet reconnu.</p><p><a href="#emulation-arcade">Aller directement aux jeux d’arcade</a></p>
-<p class="rappel">Utilisez vos propres jeux. Ce guide ne donne aucun lien vers des copies, ni vers des disques vendus tout remplis.</p>
+<aside class="loi" id="loi"><h3>Rappel : ce que dit la loi en France</h3>
+<p class="fort">Télécharger un jeu sur un site de ROM ou d'ISO est interdit, même si vous possédez l'original, même si le jeu n'est plus vendu, et même si c'est gratuit.</p>
+<div class="cas"><div><h4>Autorisé</h4><ul><li>Installer et utiliser un émulateur écrit sans reprendre le code de la console : aucun texte français ne l'interdit en soi.</li><li>Acheter une réédition officielle du jeu.</li></ul></div>
+<div><h4>Interdit</h4><ul><li>Télécharger, partager, envoyer ou vendre des copies de jeux sans l'accord de l'éditeur.</li><li>Télécharger le BIOS d'une console ou les fichiers d'une borne : ils sont protégés comme les jeux.</li><li>Contourner une protection contre la copie, ou fournir un outil fait pour cela.</li></ul></div>
+<div><h4>Incertain</h4><ul><li>Copier soi-même son propre disque ou sa propre cartouche. La loi permet une copie de sauvegarde d'un logiciel, seulement si elle est nécessaire pour continuer à l'utiliser. Un jeu contient aussi des images et de la musique, soumises à d'autres règles, et souvent une protection qu'on n'a pas le droit de contourner.</li></ul></div>
+</div>
+<p class="peine"><b>Ce que vous risquez :</b> la contrefaçon est punie de trois ans de prison et de 300 000 € d'amende au maximum. Contourner une protection pour soi peut coûter 3 750 € d'amende. Fournir un moyen de le faire : six mois de prison et 30 000 €.</p>
+<p>Ce site ne donne aucun jeu, aucun BIOS, et aucun lien vers des copies. Ne nous en demandez pas.</p>
+<small>Textes : Code de la propriété intellectuelle, <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048603495" target="_blank" rel="noopener">article L122-5, copie privée</a> ; <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044365559" target="_blank" rel="noopener">article L122-6-1, copie de sauvegarde</a> ; <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032655082" target="_blank" rel="noopener">article L335-2, contrefaçon</a> ; <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006279236" target="_blank" rel="noopener">article L335-3-1, protections</a>. Explications : <a href="https://actunum.fr/blog/emulateur-legal-ce-que-dit-la-loi" target="_blank" rel="noopener">Actunum</a>. Ce rappel informe, il ne remplace pas l'avis d'un avocat. Rédigé le 1er janvier 2027.</small></aside>
 <h3>1. L’interface</h3><p>Pour débuter : <b>Batocera</b> si le PC ne sert qu’à jouer, <b>RetroBat</b> si vous gardez Windows.</p><div class="grille" id="l-interfaces"></div>
 <h3>2. Les outils qui changent tout</h3><div class="grille" id="l-outils"></div>
 <h3>3. L’émulateur de chaque machine</h3><div class="tab" id="t-emu"></div>

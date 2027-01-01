@@ -142,3 +142,6 @@ dl.fa{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12p
 .lg{display:block;width:100%;max-width:200px;height:auto;aspect-ratio:2;border-radius:6px;border:1px solid var(--line)}.lgl{display:block;max-width:200px;margin-bottom:12px}.pg{display:block;margin-top:10px;font-size:15px}.pg .lg{width:110px;margin-bottom:3px}.pg small{display:block;color:var(--mute);font-size:14px}
 
 .ret{font-size:14px;color:var(--mute);margin:8px 0 0}
+
+/* Rappel de la loi, partie émulation */
+.loi{background:#101112;color:#fff;margin:26px 0 34px;padding:24px clamp(16px,4vw,34px) 28px;border:solid #c8001d;border-width:10px 0}.loi h3{margin:0;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.15;color:#ffd500}.loi p{max-width:75ch;margin:14px 0 0}.loi .fort{font-size:1.2rem;font-weight:700;line-height:1.4}.loi a{color:#fff;text-decoration:underline;text-decoration-color:#ffd500}.loi .cas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 32px;margin-top:22px}.loi h4{margin:0;padding-top:10px;border-top:4px solid #ffd500;font-size:1.25rem;color:#fff}.loi ul{margin:10px 0 0;padding-left:20px;list-style:disc}.loi li{margin:7px 0}.loi .peine{background:#c8001d;padding:14px 18px;margin-top:24px;max-width:none}.loi small{display:block;margin-top:16px;font-size:15px;color:#d5d5d0}
