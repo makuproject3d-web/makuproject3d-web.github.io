@@ -27,11 +27,10 @@
   const LIGNE = new Set('A B STRONG EM I SPAN SMALL SUP SUB CODE ABBR TIME MARK U S Q CITE KBD WBR BR'.split(' '));
   const SAUT = new Set('SCRIPT STYLE TEXTAREA NOSCRIPT IFRAME CANVAS CODE KBD PRE'.split(' '));
   const ATTR = ['title', 'alt', 'aria-label', 'placeholder', 'data-l', 'label'];
-  const LETTRE = /\p{L}/u;
+  const LETTRE = /\p{L}|€/u;
   const norme = s => s.replace(/[’ʼ]/g, "'").replace(/[\s\u00a0\u202f]+/g, ' ');
-  const NB = /\d+(?:[.,]\d+)*/g;
-  const modele = k => { const n = []; return [k.replace(/<\/?\d+\/?>|\d+(?:[.,]\d+)*/g, x => x[0] === '<' ? x : (n.push(x), '{' + n.length + '}')), n]; };
-  const chiffre = x => /^\d+,\d{1,2}$/.test(x) ? x.replace(',', '.') : x;
+  const modele = k => { const n = []; return [k.replace(/<\/?\d+\/?>|\d{1,3}(?: \d{3})+(?!\d)|\d+(?:[.,]\d+)*/g, x => x[0] === '<' ? x : (n.push(x), '{' + n.length + '}')), n]; };
+  const chiffre = x => /^\d+,\d{1,2}$/.test(x) ? x.replace(',', '.') : x.replace(/ /g, ',');
   let D = {}, R = [];
   const faits = new WeakMap();
   const cherche = k => {

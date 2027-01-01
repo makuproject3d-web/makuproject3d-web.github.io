@@ -7,9 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="langue.js"></script>
 </head><body>
 <p id="demo" hidden></p>
-<div class="barre"><div class="haut" id="haut"></div></div>
+<div class="barre"><div class="haut" id="haut" data-langue></div></div>
 <nav aria-label="Rubriques"><div class="in" id="menu"></div></nav>
 <header class="tete"><div class="in">
 <div class="mot"><h1>Avis du paddock</h1><p>Le matériel de simracing jugé par ceux qui l'ont testé.</p><p class="touche">Touchez une pièce pour y aller</p></div>
@@ -110,7 +111,16 @@
 <div class="bloc"><h2>Et les vieux jeux ?</h2><p>PlayStation 2 et 3, GameCube, bornes Sega : c'est un sujet à part entière. <a href="#emu">Voir la rubrique Émulation</a>.</p></div>
 <p class="sub" style="margin-top:28px">Relevé en décembre 2026 dans les listes des fabricants et des éditeurs, et dans des témoignages de joueurs. Nous n'avons pas encore testé ces jeux nous-mêmes. Une mise à jour peut tout changer.</p></div></section>
 
-<section class="vue" id="emu" hidden><div class="in"><h2>Votre volant dans les jeux d'hier</h2><p>PlayStation 2, GameCube, bornes Sega : beaucoup avaient un vrai retour de force. Un émulateur peut le rendre à votre volant. Utilisez vos propres jeux : ce site ne donne aucun lien vers des copies.</p>
+<section class="vue" id="emu" hidden><div class="in"><h2>Votre volant dans les jeux d'hier</h2><p>PlayStation 2, GameCube, bornes Sega : beaucoup avaient un vrai retour de force. Un émulateur peut le rendre à votre volant.</p>
+<aside class="loi" id="loi"><h3>Rappel : ce que dit la loi en France</h3>
+<p class="fort">Télécharger un jeu sur un site de ROM ou d'ISO est interdit, même si vous possédez l'original, même si le jeu n'est plus vendu, et même si c'est gratuit.</p>
+<div class="cas"><div><h4>Autorisé</h4><ul><li>Installer et utiliser un émulateur écrit sans reprendre le code de la console : aucun texte français ne l'interdit en soi.</li><li>Acheter une réédition officielle du jeu.</li></ul></div>
+<div><h4>Interdit</h4><ul><li>Télécharger, partager, envoyer ou vendre des copies de jeux sans l'accord de l'éditeur.</li><li>Télécharger le BIOS d'une console ou les fichiers d'une borne : ils sont protégés comme les jeux.</li><li>Contourner une protection contre la copie, ou fournir un outil fait pour cela.</li></ul></div>
+<div><h4>Incertain</h4><ul><li>Copier soi-même son propre disque ou sa propre cartouche. La loi permet une copie de sauvegarde d'un logiciel, seulement si elle est nécessaire pour continuer à l'utiliser. Un jeu contient aussi des images et de la musique, soumises à d'autres règles, et souvent une protection qu'on n'a pas le droit de contourner.</li></ul></div>
+</div>
+<p class="peine"><b>Ce que vous risquez :</b> la contrefaçon est punie de trois ans de prison et de 300 000 € d'amende au maximum. Contourner une protection pour soi peut coûter 3 750 € d'amende. Fournir un moyen de le faire : six mois de prison et 30 000 €.</p>
+<p>Ce site ne donne aucun jeu, aucun BIOS, et aucun lien vers des copies. Ne nous en demandez pas.</p>
+<small>Textes : Code de la propriété intellectuelle, <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048603495" target="_blank" rel="noopener">article L122-5, copie privée</a> ; <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044365559" target="_blank" rel="noopener">article L122-6-1, copie de sauvegarde</a> ; <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032655082" target="_blank" rel="noopener">article L335-2, contrefaçon</a> ; <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006279236" target="_blank" rel="noopener">article L335-3-1, protections</a>. Explications : <a href="https://actunum.fr/blog/emulateur-legal-ce-que-dit-la-loi" target="_blank" rel="noopener">Actunum</a>. Ce rappel informe, il ne remplace pas l'avis d'un avocat. Rédigé le 1er janvier 2027.</small></aside>
 <div class="bloc" id="emulateur"><h2>1. L'émulateur, selon la console</h2><p>Choisissez la console, suivez les étapes. Elles valent pour toutes les marques de volant.</p><div class="regl"><fieldset><legend>Vous voulez jouer à</legend><div class="opt" id="q-es"></div></fieldset></div>
 <div class="deux" id="esys" style="margin-top:32px" aria-live="polite"></div></div>
 <div class="bloc" id="regler"><h2>2. Votre volant, pour tous les jeux</h2><p>Où appuyer pour changer de mode, d'angle ou de force. Ces réglages ne dépendent pas de l'émulateur choisi plus haut.</p><div class="regl"><fieldset><legend>Votre marque</legend><div class="opt" id="q-em"></div></fieldset><fieldset><legend>Votre base</legend><div class="opt" id="q-eb"></div></fieldset></div>
